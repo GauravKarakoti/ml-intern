@@ -1,0 +1,10 @@
+# Environment used for the reproduction run (versions as reported by ML Intern's job).
+# Python 3.12, GPU: NVIDIA A10G (HF Jobs flavor a10g-small).
+# To rerun: python train_fisher.py
+torch==2.15.0          # CUDA build cu132
+torchvision==0.29.2
+trackio==0.46.0
+datasets
+huggingface_hub
+numpy
+pandas
