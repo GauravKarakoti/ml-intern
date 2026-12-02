@@ -1,0 +1,317 @@
+# Full log of job 6b1012b8219d723235d3ed08 (ml-intern-fisher-resnet20-fig1-4seeds, a10g-small, 2026-12-02 12:44:40Z, SUCCESSFUL: 4-model study; seed 0 resumed from the pushed checkpoint, seeds 1-3 trained fresh; extended k grid with 30/60/75; final aggregate results.csv + verdict.json).
+# Retrieved via the Jobs log endpoint (tail cap 2000 lines; earliest returned line is the first uv download line). No-op 0.00B trackio bar repeats collapsed during transcription; all unique lines retained. Subsequently scrubbed in place by gradio/scrub_logs.py.
+Downloading nvidia-cuda-cccl (3.9MiB)
+Downloading pandas (11.5MiB)
+Downloading hf-xet (4.1MiB)
+Downloading nvidia-cusolver (217.4MiB)
+Downloading nvidia-cufft (208.1MiB)
+Downloading pyarrow (52.5MiB)
+Downloading numpy (15.0MiB)
+Downloading nvidia-cusparselt-cu13 (162.3MiB)
+Downloading nvidia-cublas (386.1MiB)
+Downloading nvidia-nvshmem-cu13 (129.1MiB)
+Downloading torch (514.2MiB)
+Downloading triton (272.4MiB)
+Downloading nvidia-nccl-cu13 (206.0MiB)
+Downloading trackio (3.0MiB)
+Downloading nvidia-cuda-cupti (11.4MiB)
+Downloading brotli (1.4MiB)
+Downloading nvidia-cuda-runtime (2.2MiB)
+Downloading sympy (6.0MiB)
+Downloading uvloop (4.3MiB)
+Downloading nvidia-cufile (1.3MiB)
+Downloading networkx (2.0MiB)
+Downloading nvidia-cuda-nvrtc (44.8MiB)
+Downloading nvidia-cusparse (144.0MiB)
+Downloading nvidia-nvjitlink (44.5MiB)
+Downloading cuda-bindings (8.0MiB)
+Downloading pillow (6.8MiB)
+Downloading nvidia-cudnn-cu13 (495.1MiB)
+ Downloaded (28 packages: nvidia-cufile, brotli, nvidia-cuda-runtime, hf-xet, trackio, networkx, uvloop, pillow, cuda-bindings, nvidia-cuda-cupti, sympy, numpy, nvidia-cuda-cccl, nvidia-nvjitlink, nvidia-cuda-nvrtc, pandas, pyarrow, nvidia-nvshmem-cu13, nvidia-cusparse, nvidia-cusparselt-cu13, nvidia-nccl-cu13, nvidia-cufft, nvidia-cusolver, triton, nvidia-cublas, nvidia-cudnn-cu13, torch)
+Installed 62 packages in 667ms
+train_fisher.py: 100%| 30.0k/30.0k (downloaded by the driver from the repo)
+[driver] train_fisher loaded from GauravKarakoti/resnet20-fisher-memorization; device=cuda
+* Auto-generated bucket GauravKarakoti/resnet20-fisher-memorization-trackio-bucket already exists; using GauravKarakoti/resnet20-fisher-memorization-trackio-bucket-2 instead
+* Trackio project initialized: resnet20-fisher-memorization
+* Trackio metrics will be synced to Hugging Face Bucket: https://huggingface.co/buckets/GauravKarakoti/resnet20-fisher-memorization-trackio-bucket-2
+* Creating new space: https://huggingface.co/spaces/GauravKarakoti/resnet20-fisher-memorization-trackio
+/root/.cache/uv/archive-v0/KQhsQmTlOPp-HoX66e8_1/lib/python3.12/site-packages/trackio/utils.py:40: UserWarning: trackio.init() could not prepare Space 'GauravKarakoti/resnet20-fisher-memorization-trackio': Failed to create Space: Client error '402 Payment Required' for url 'https://huggingface.co/api/repos/create' (Request ID: <redacted>)
+Static Spaces are free for everyone, but hosting Gradio and Docker Spaces on free cpu-basic requires a PRO subscription. Subscribe at https://huggingface.co/pro. Logging will continue in local fallback mode until the Space is reachable.
+  warnings.warn(message, *args, **kwargs)
+/root/.cache/uv/archive-v0/KQhsQmTlOPp-HoX66e8_1/lib/python3.12/site-packages/trackio/utils.py:40: UserWarning: trackio.init() could not create a remote client for Space 'GauravKarakoti/resnet20-fisher-memorization-trackio': Could not connect to Space 'GauravKarakoti/resnet20-fisher-memorization-trackio'. Is it running?
+Space 'GauravKarakoti/resnet20-fisher-memorization-trackio' is not running yet.. Continuing with local fallback metadata lookups.
+  warnings.warn(message, *args, **kwargs)
+* Created new run: GauravKarakoti-1796215523
+[seed 0] building data (seed=0)
+  (dataset download bars omitted)
+  [data] cifar train (50000, 3, 32, 32) test (10000, 3, 32, 32); gaussians (500, 3, 32, 32); labels decoupled (seed 0)
+[seed 0] resumed from pushed checkpoint; re-evaluated: {"train": 100.0, "test": 84.48, "gauss": 100.0}
+[seed 0] Fisher: conv1 (first layer, Fig 1A)
+  [fisher-check] |vmap grad - autograd grad|_max = 1.237e-06
+  [fisher-mem] c=0..9 all 1.25 GiB (flat, no leak)
+  [fisher] 50500 samples x 10 classes -> F 432x432, 715.4s (395 batches)
+  [fisher] top-5 eigenvalues: [0.00967428 0.01127232 0.0146602  0.01698477 0.02201319]
+[seed 0] Fisher: linear (last layer, Fig 1B)
+/root/.cache/uv/archive-v0/KQhsQmTlOPp-HoX66e8_1/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+  [fisher-check] |vmap grad - autograd grad|_max = 3.413e-07
+  [fisher-mem] c=0..9 all 0.98 GiB (flat, no leak)
+  [fisher] 50500 samples x 10 classes -> F 650x650, 636.8s (395 batches)
+  [fisher] top-5 eigenvalues: [0.00479786 0.00541728 0.00564741 0.00662708 0.00703477]
+  [conv1] k=   1 train 44.14 test 43.23 gauss 7.8 (3.1s)
+  [conv1] k=   2 train 43.51 test 41.98 gauss 11.2 (3.1s)
+  [conv1] k=   5 train 58.68 test 54.22 gauss 9.6 (3.1s)
+  [conv1] k=  10 train 65.34 test 60.36 gauss 8.4 (3.1s)
+  [conv1] k=  20 train 70.61 test 64.28 gauss 8.4 (3.1s)
+  [conv1] k=  30 train 83.99 test 73.13 gauss 9.4 (3.1s)
+  [conv1] k=  45 train 94.36 test 78.67 gauss 17.0 (3.1s)
+  [conv1] k=  60 train 95.20 test 78.53 gauss 21.0 (3.1s)
+  [conv1] k=  75 train 99.89 test 83.64 gauss 60.4 (3.1s)
+  [conv1] k= 100 train 99.99 test 83.90 gauss 90.4 (3.1s)
+  [conv1] k= 200 train 100.00 test 84.25 gauss 100.0 (3.1s)
+  [conv1] k= 432 train 100.00 test 84.24 gauss 100.0 (3.1s)
+  [linear] k=   1 train 10.00 test 10.00 gauss 7.8 (3.1s)
+  [linear] k=   2 train 10.18 test 10.18 gauss 11.2 (3.1s)
+  [linear] k=   5 train 10.24 test 10.21 gauss 7.8 (3.1s)
+  [linear] k=  10 train 11.59 test 12.72 gauss 9.2 (3.1s)
+  [linear] k=  20 train 99.51 test 81.60 gauss 97.0 (3.1s)
+  [linear] k=  30 train 99.95 test 83.11 gauss 100.0 (3.1s)
+  [linear] k=  32 train 99.99 test 83.34 gauss 100.0 (3.1s)
+  [linear] k=  45 train 99.99 test 83.56 gauss 100.0 (3.1s)
+  [linear] k=  60 train 100.00 test 83.88 gauss 100.0 (3.1s)
+  [linear] k=  75 train 100.00 test 84.04 gauss 100.0 (3.1s)
+  [linear] k= 100 train 100.00 test 84.33 gauss 100.0 (3.1s)
+  [linear] k= 200 train 100.00 test 84.27 gauss 100.0 (3.1s)
+  [linear] k= 650 train 100.00 test 84.24 gauss 100.0 (3.1s)
+[seed 0] [sanity] conv1 k=full test 84.24 vs unprojected 84.48 (gap 0.24)
+[seed 0] [sanity] linear k=full test 84.24 vs unprojected 84.48 (gap 0.24)
+VERDICT: {"criterion": "exists k: test >= unprojected-5 AND gauss < 40", "conv1_pass": false, "conv1_best": null, "last_layer_pass": false, "paper_fig1a": {"k": 45, "train": "~94", "test": "~78", "gauss": "<30 (plot-read ~23)"}, "paper_fig1b": "no separation at any k"}
+  (per-file upload bars: results_seed0.csv, verdict_seed0.json, fisher_conv1_eigenvalues_seed0.npy 1.86kB, fisher_linear_eigenvalues_seed0.npy 2.73kB -- all 100%)
+[seed 0] pushed: ['results_seed0.csv', 'verdict_seed0.json', 'fisher_conv1_eigenvalues_seed0.npy', 'fisher_linear_eigenvalues_seed0.npy']
+[seed 0] DONE in 24.4 min; final={"train": 100.0, "test": 84.48, "gauss": 100.0}
+[seed 1] building data (seed=1)
+  [data] cifar train (50000, 3, 32, 32) test (10000, 3, 32, 32); gaussians (500, 3, 32, 32); labels decoupled (seed 1)
+epoch   0 loss 1.6077 train 42.28 test 41.99 gauss 10.8 (4.8s)
+epoch  10 loss 0.3345 train 87.88 test 78.22 gauss 15.4 (4.8s)
+epoch  20 loss 0.1804 train 92.24 test 78.90 gauss 13.4 (4.8s)
+epoch  30 loss 0.1367 train 92.00 test 76.64 gauss 36.0 (4.8s)
+epoch  40 loss 0.1195 train 92.74 test 77.55 gauss 48.4 (4.8s)
+epoch  50 loss 0.1009 train 90.89 test 75.88 gauss 67.2 (4.8s)
+epoch  60 loss 0.1090 train 96.07 test 79.47 gauss 82.0 (4.8s)
+epoch  70 loss 0.1033 train 94.02 test 77.30 gauss 76.0 (4.8s)
+epoch  80 loss 0.0973 train 95.51 test 79.44 gauss 74.4 (4.8s)
+epoch  90 loss 0.0961 train 96.48 test 79.14 gauss 80.2 (4.8s)
+epoch 100 loss 0.0318 train 99.94 test 83.36 gauss 99.8 (4.8s)
+epoch 110 loss 0.0027 train 100.00 test 83.99 gauss 100.0 (4.8s)
+epoch 120 loss 0.0019 train 100.00 test 84.16 gauss 100.0 (4.9s)
+epoch 130 loss 0.0016 train 100.00 test 84.16 gauss 100.0 (4.8s)
+epoch 140 loss 0.0015 train 100.00 test 84.10 gauss 100.0 (4.8s)
+epoch 150 loss 0.0013 train 100.00 test 84.21 gauss 100.0 (4.8s)
+epoch 160 loss 0.0014 train 100.00 test 84.07 gauss 100.0 (4.8s)
+epoch 170 loss 0.0013 train 100.00 test 84.17 gauss 100.0 (4.8s)
+epoch 180 loss 0.0013 train 100.00 test 84.14 gauss 100.0 (4.8s)
+epoch 190 loss 0.0013 train 100.00 test 84.26 gauss 100.0 (4.8s)
+epoch 199 loss 0.0013 train 100.00 test 84.22 gauss 100.0 (4.8s)
+FINAL UNPROJECTED: {"train": 100.0, "test": 84.22, "gauss": 100.0}
+[seed 1] Fisher: conv1 (first layer, Fig 1A)
+  [fisher-check] |vmap grad - autograd grad|_max = 7.813e-08
+  [fisher-mem] c=0..9 all 1.25 GiB (flat, no leak)
+  [fisher] 50500 samples x 10 classes -> F 432x432, 734.9s (395 batches)
+  [fisher] top-5 eigenvalues: [0.00837757 0.01056225 0.01478923 0.01692292 0.02422077]
+[seed 1] Fisher: linear (last layer, Fig 1B)
+  [fisher-check] |vmap grad - autograd grad|_max = 1.450e-07
+  [fisher-mem] c=0..9 all 0.98 GiB (flat, no leak)
+  [fisher] 50500 samples x 10 classes -> F 650x650, 647.0s (395 batches)
+  [fisher] top-5 eigenvalues: [0.00439737 0.00494318 0.00551111 0.00618561 0.00656506]
+  [conv1] k=   1 train 47.49 test 45.30 gauss 11.0 (3.1s)
+  [conv1] k=   2 train 47.14 test 44.88 gauss 12.2 (3.1s)
+  [conv1] k=   5 train 61.88 test 58.04 gauss 12.8 (3.1s)
+  [conv1] k=  10 train 68.12 test 62.91 gauss 14.0 (3.1s)
+  [conv1] k=  20 train 75.08 test 68.13 gauss 11.0 (3.1s)
+  [conv1] k=  30 train 82.93 test 72.00 gauss 13.8 (3.1s)
+  [conv1] k=  45 train 93.04 test 77.24 gauss 19.2 (3.1s)
+  [conv1] k=  60 train 97.22 test 80.69 gauss 47.8 (3.1s)
+  [conv1] k=  75 train 99.73 test 82.80 gauss 77.4 (3.1s)
+  [conv1] k= 100 train 99.96 test 83.13 gauss 98.2 (3.1s)
+  [conv1] k= 200 train 99.99 test 83.24 gauss 99.8 (3.1s)
+  [conv1] k= 432 train 99.99 test 83.30 gauss 99.8 (3.1s)
+  [linear] k=   1 train 10.00 test 10.00 gauss 10.0 (3.1s)
+  [linear] k=   2 train 10.00 test 10.00 gauss 10.0 (3.1s)
+  [linear] k=   5 train 10.00 test 10.00 gauss 10.0 (3.1s)
+  [linear] k=  10 train 14.44 test 14.32 gauss 8.4 (3.1s)
+  [linear] k=  20 train 99.59 test 81.38 gauss 97.2 (3.1s)
+  [linear] k=  30 train 99.83 test 82.40 gauss 98.8 (3.1s)
+  [linear] k=  32 train 99.89 test 82.52 gauss 99.2 (3.1s)
+  [linear] k=  45 train 99.98 test 82.82 gauss 99.6 (3.1s)
+  [linear] k=  60 train 99.98 test 82.97 gauss 99.8 (3.1s)
+  [linear] k=  75 train 99.99 test 83.11 gauss 99.8 (3.1s)
+  [linear] k= 100 train 99.99 test 83.33 gauss 99.6 (3.1s)
+  [linear] k= 200 train 99.99 test 83.27 gauss 99.8 (3.1s)
+  [linear] k= 650 train 99.99 test 83.31 gauss 99.8 (3.1s)
+[seed 1] [sanity] conv1 k=full test 83.30 vs unprojected 84.22 (gap 0.92)
+[seed 1] [sanity] linear k=full test 83.31 vs unprojected 84.22 (gap 0.91)
+VERDICT: {"criterion": "exists k: test >= unprojected-5 AND gauss < 40", "conv1_pass": false, "conv1_best": null, "last_layer_pass": false, "paper_fig1a": {"k": 45, "train": "~94", "test": "~78", "gauss": "<30 (plot-read ~23)"}, "paper_fig1b": "no separation at any k"}
+  (per-file upload bars: results_seed1.csv, verdict_seed1.json, fisher eigenvalues seed1, resnet20_trained_seed1.pt 1.12MB -- all 100%)
+[seed 1] pushed: ['results_seed1.csv', 'verdict_seed1.json', 'fisher_conv1_eigenvalues_seed1.npy', 'fisher_linear_eigenvalues_seed1.npy', 'resnet20_trained_seed1.pt']
+[seed 1] DONE in 37.7 min; final={"train": 100.0, "test": 84.22, "gauss": 100.0}
+[seed 2] building data (seed=2)
+  [data] cifar train (50000, 3, 32, 32) test (10000, 3, 32, 32); gaussians (500, 3, 32, 32); labels decoupled (seed 2)
+epoch   0 loss 1.4634 train 61.34 test 60.49 gauss 11.8 (4.8s)
+epoch  10 loss 0.3243 train 84.24 test 75.98 gauss 18.6 (4.8s)
+epoch  20 loss 0.1771 train 88.50 test 76.29 gauss 28.0 (4.8s)
+epoch  30 loss 0.1248 train 90.45 test 77.27 gauss 43.8 (4.8s)
+epoch  40 loss 0.1203 train 94.21 test 78.84 gauss 77.2 (4.8s)
+epoch  50 loss 0.1034 train 95.05 test 79.74 gauss 71.6 (4.8s)
+epoch  60 loss 0.0991 train 94.40 test 79.15 gauss 73.2 (4.9s)
+epoch  70 loss 0.0823 train 93.62 test 77.36 gauss 86.2 (4.8s)
+epoch  80 loss 0.0945 train 91.61 test 76.96 gauss 70.8 (4.8s)
+epoch  90 loss 0.0902 train 94.97 test 78.89 gauss 70.2 (4.8s)
+epoch 100 loss 0.0292 train 99.96 test 83.71 gauss 100.0 (4.8s)
+epoch 110 loss 0.0026 train 100.00 test 84.36 gauss 100.0 (4.8s)
+epoch 120 loss 0.0017 train 100.00 test 84.41 gauss 100.0 (4.8s)
+epoch 130 loss 0.0014 train 100.00 test 84.40 gauss 100.0 (4.8s)
+epoch 140 loss 0.0013 train 100.00 test 84.63 gauss 100.0 (4.9s)
+epoch 150 loss 0.0012 train 100.00 test 84.55 gauss 100.0 (4.8s)
+epoch 160 loss 0.0012 train 100.00 test 84.54 gauss 100.0 (4.8s)
+epoch 170 loss 0.0013 train 100.00 test 84.48 gauss 100.0 (4.7s)
+epoch 180 loss 0.0013 train 100.00 test 84.53 gauss 100.0 (4.8s)
+epoch 190 loss 0.0013 train 100.00 test 84.62 gauss 100.0 (4.9s)
+epoch 199 loss 0.0012 train 100.00 test 84.49 gauss 100.0 (4.8s)
+FINAL UNPROJECTED: {"train": 100.0, "test": 84.49, "gauss": 100.0}
+[seed 2] Fisher: conv1 (first layer, Fig 1A)
+  [fisher-check] |vmap grad - autograd grad|_max = 2.904e-05
+  [fisher-mem] c=0..9 all 1.25 GiB (flat, no leak)
+  [fisher] 50500 samples x 10 classes -> F 432x432, 728.8s (395 batches)
+  [fisher] top-5 eigenvalues: [0.00802938 0.0088622  0.01134976 0.01736954 0.02220621]
+[seed 2] Fisher: linear (last layer, Fig 1B)
+  [fisher-check] |vmap grad - autograd grad|_max = 1.078e-06
+  [fisher-mem] c=0..9 all 0.98 GiB (flat, no leak)
+  [fisher] 50500 samples x 10 classes -> F 650x650, 644.6s (395 batches)
+  [fisher] top-5 eigenvalues: [0.00479675 0.00517779 0.00580866 0.00647902 0.00672349]
+  [conv1] k=   1 train 50.38 test 48.45 gauss 10.6 (3.1s)
+  [conv1] k=   2 train 52.32 test 49.11 gauss 11.2 (3.1s)
+  [conv1] k=   5 train 62.67 test 58.43 gauss 9.6 (3.1s)
+  [conv1] k=  10 train 67.80 test 62.76 gauss 10.8 (3.1s)
+  [conv1] k=  20 train 60.02 test 55.38 gauss 10.4 (3.1s)
+  [conv1] k=  30 train 79.05 test 69.78 gauss 9.2 (3.1s)
+  [conv1] k=  45 train 94.81 test 78.29 gauss 21.0 (3.1s)
+  [conv1] k=  60 train 99.56 test 82.03 gauss 54.4 (3.1s)
+  [conv1] k=  75 train 99.91 test 82.83 gauss 70.8 (3.1s)
+  [conv1] k= 100 train 99.96 test 83.40 gauss 96.2 (3.1s)
+  [conv1] k= 200 train 99.99 test 83.79 gauss 100.0 (3.1s)
+  [conv1] k= 432 train 99.98 test 83.78 gauss 100.0 (3.1s)
+  [linear] k=   1 train 10.00 test 10.00 gauss 10.0 (3.1s)
+  [linear] k=   2 train 19.93 test 17.60 gauss 21.2 (3.1s)
+  [linear] k=   5 train 10.01 test 10.02 gauss 10.0 (3.1s)
+  [linear] k=  10 train 10.14 test 10.17 gauss 10.0 (3.1s)
+  [linear] k=  20 train 99.62 test 81.77 gauss 99.6 (3.1s)
+  [linear] k=  30 train 99.91 test 82.91 gauss 100.0 (3.1s)
+  [linear] k=  32 train 99.93 test 82.99 gauss 100.0 (3.1s)
+  [linear] k=  45 train 99.97 test 83.28 gauss 100.0 (3.1s)
+  [linear] k=  60 train 99.98 test 83.25 gauss 100.0 (3.1s)
+  [linear] k=  75 train 99.99 test 83.40 gauss 100.0 (3.1s)
+  [linear] k= 100 train 99.98 test 83.65 gauss 100.0 (3.1s)
+  [linear] k= 200 train 99.99 test 83.77 gauss 100.0 (3.1s)
+  [linear] k= 650 train 99.98 test 83.78 gauss 100.0 (3.1s)
+[seed 2] [sanity] conv1 k=full test 83.78 vs unprojected 84.49 (gap 0.71)
+[seed 2] [sanity] linear k=full test 83.78 vs unprojected 84.49 (gap 0.71)
+VERDICT: {"criterion": "exists k: test >= unprojected-5 AND gauss < 40", "conv1_pass": false, "conv1_best": null, "last_layer_pass": false, "paper_fig1a": {"k": 45, "train": "~94", "test": "~78", "gauss": "<30 (plot-read ~23)"}, "paper_fig1b": "no separation at any k"}
+  (per-file upload bars: results_seed2.csv, verdict_seed2.json, fisher eigenvalues seed2, resnet20_trained_seed2.pt 1.12MB -- all 100%)
+[seed 2] pushed: ['results_seed2.csv', 'verdict_seed2.json', 'fisher_conv1_eigenvalues_seed2.npy', 'fisher_linear_eigenvalues_seed2.npy', 'resnet20_trained_seed2.pt']
+[seed 2] DONE in 37.6 min; final={"train": 100.0, "test": 84.49, "gauss": 100.0}
+[seed 3] building data (seed=3)
+  [data] cifar train (50000, 3, 32, 32) test (10000, 3, 32, 32); gaussians (500, 3, 32, 32); labels decoupled (seed 3)
+epoch   0 loss 1.5821 train 48.86 test 49.32 gauss 9.4 (4.9s)
+epoch  10 loss 0.3306 train 87.77 test 78.25 gauss 17.6 (4.8s)
+epoch  20 loss 0.1737 train 91.96 test 79.41 gauss 21.6 (4.8s)
+epoch  30 loss 0.1326 train 93.56 test 78.53 gauss 32.8 (4.8s)
+epoch  40 loss 0.1097 train 90.76 test 76.86 gauss 42.0 (4.8s)
+epoch  50 loss 0.1030 train 94.68 test 78.83 gauss 80.4 (4.8s)
+epoch  60 loss 0.1009 train 94.86 test 78.99 gauss 74.2 (4.8s)
+epoch  70 loss 0.0827 train 96.49 test 81.02 gauss 85.8 (4.8s)
+epoch  80 loss 0.0920 train 96.60 test 80.51 gauss 85.6 (4.8s)
+epoch  90 loss 0.0794 train 94.84 test 79.22 gauss 85.0 (4.8s)
+epoch 100 loss 0.0267 train 99.98 test 84.15 gauss 100.0 (4.8s)
+epoch 110 loss 0.0025 train 100.00 test 84.63 gauss 100.0 (4.8s)
+epoch 120 loss 0.0016 train 100.00 test 84.66 gauss 100.0 (4.8s)
+epoch 130 loss 0.0015 train 100.00 test 84.93 gauss 100.0 (4.9s)
+epoch 140 loss 0.0013 train 100.00 test 84.89 gauss 100.0 (4.8s)
+epoch 150 loss 0.0012 train 100.00 test 84.99 gauss 100.0 (4.8s)
+epoch 160 loss 0.0012 train 100.00 test 84.91 gauss 100.0 (4.8s)
+epoch 170 loss 0.0012 train 100.00 test 84.81 gauss 100.0 (4.8s)
+epoch 180 loss 0.0013 train 100.00 test 84.94 gauss 100.0 (4.8s)
+epoch 190 loss 0.0012 train 100.00 test 85.00 gauss 100.0 (4.8s)
+epoch 199 loss 0.0012 train 100.00 test 84.98 gauss 100.0 (4.8s)
+FINAL UNPROJECTED: {"train": 100.0, "test": 84.98, "gauss": 100.0}
+[seed 3] Fisher: conv1 (first layer, Fig 1A)
+  [fisher-check] |vmap grad - autograd grad|_max = 7.192e-08
+  [fisher-mem] c=0..9 all 1.25 GiB (flat, no leak)
+  [fisher] 50500 samples x 10 classes -> F 432x432, 729.6s (395 batches)
+  [fisher] top-5 eigenvalues: [0.00835204 0.01004056 0.01468832 0.0157687  0.01882927]
+[seed 3] Fisher: linear (last layer, Fig 1B)
+  [fisher-check] |vmap grad - autograd grad|_max = 2.989e-08
+  [fisher-mem] c=0..9 all 0.98 GiB (flat, no leak)
+  [fisher] 50500 samples x 10 classes -> F 650x650, 645.7s (395 batches)
+  [fisher] top-5 eigenvalues: [0.00463918 0.00532779 0.00584769 0.00657912 0.00698778]
+  [conv1] k=   1 train 53.10 test 51.58 gauss 8.0 (3.1s)
+  [conv1] k=   2 train 50.36 test 48.33 gauss 9.0 (3.1s)
+  [conv1] k=   5 train 48.69 test 46.44 gauss 9.6 (3.1s)
+  [conv1] k=  10 train 66.34 test 61.79 gauss 9.4 (3.1s)
+  [conv1] k=  20 train 64.75 test 59.43 gauss 11.8 (3.1s)
+  [conv1] k=  30 train 83.42 test 72.96 gauss 10.8 (3.1s)
+  [conv1] k=  45 train 94.15 test 79.42 gauss 16.0 (3.1s)
+  [conv1] k=  60 train 98.63 test 81.92 gauss 76.8 (3.1s)
+  [conv1] k=  75 train 99.90 test 83.62 gauss 90.2 (3.1s)
+  [conv1] k= 100 train 99.99 test 84.15 gauss 96.8 (3.1s)
+  [conv1] k= 200 train 100.00 test 84.10 gauss 100.0 (3.1s)
+  [conv1] k= 432 train 100.00 test 84.27 gauss 100.0 (3.1s)
+  [linear] k=   1 train 10.00 test 10.00 gauss 10.4 (3.1s)
+  [linear] k=   2 train 13.70 test 12.51 gauss 11.0 (3.1s)
+  [linear] k=   5 train 10.66 test 10.71 gauss 9.4 (3.1s)
+  [linear] k=  10 train 21.20 test 19.21 gauss 20.4 (3.1s)
+  [linear] k=  20 train 96.84 test 77.22 gauss 96.6 (3.1s)
+  [linear] k=  30 train 99.90 test 82.77 gauss 100.0 (3.1s)
+  [linear] k=  32 train 99.92 test 82.86 gauss 100.0 (3.1s)
+  [linear] k=  45 train 99.99 test 83.51 gauss 100.0 (3.1s)
+  [linear] k=  60 train 99.99 test 83.94 gauss 100.0 (3.1s)
+  [linear] k=  75 train 100.00 test 84.15 gauss 100.0 (3.1s)
+  [linear] k= 100 train 100.00 test 84.33 gauss 100.0 (3.1s)
+  [linear] k= 200 train 100.00 test 84.25 gauss 100.0 (3.1s)
+  [linear] k= 650 train 100.00 test 84.27 gauss 100.0 (3.1s)
+[seed 3] [sanity] conv1 k=full test 84.27 vs unprojected 84.98 (gap 0.71)
+[seed 3] [sanity] linear k=full test 84.27 vs unprojected 84.98 (gap 0.71)
+VERDICT: {"criterion": "exists k: test >= unprojected-5 AND gauss < 40", "conv1_pass": false, "conv1_best": null, "last_layer_pass": false, "paper_fig1a": {"k": 45, "train": "~94", "test": "~78", "gauss": "<30 (plot-read ~23)"}, "paper_fig1b": "no separation at any k"}
+  (per-file upload bars: results_seed3.csv, verdict_seed3.json, fisher eigenvalues seed3, resnet20_trained_seed3.pt 1.12MB -- all 100%)
+[seed 3] pushed: ['results_seed3.csv', 'verdict_seed3.json', 'fisher_conv1_eigenvalues_seed3.npy', 'fisher_linear_eigenvalues_seed3.npy', 'resnet20_trained_seed3.pt']
+[seed 3] DONE in 37.6 min; final={"train": 100.0, "test": 84.98, "gauss": 100.0}
+No files have been modified since last commit. Skipping to prevent empty commit.
+No files have been modified since last commit. Skipping to prevent empty commit.   (repeated 1 times)
+AGGREGATED RESULTS (mean +/- std over n = 4 seeds)
+  conv1  k=   1 (n=4) train  48.78±3.85  test  47.14±3.66  gauss   9.35±1.68
+  conv1  k=   2 (n=4) train  48.33±3.86  test  46.08±3.29  gauss  10.90±1.35
+  conv1  k=   5 (n=4) train  57.98±6.43  test  54.28±5.56  gauss  10.40±1.60
+  conv1  k=  10 (n=4) train  66.90±1.30  test  61.95±1.17  gauss  10.65±2.44
+  conv1  k=  20 (n=4) train  67.62±6.60  test  61.80±5.57  gauss  10.40±1.45
+  conv1  k=  30 (n=4) train  82.35±2.24  test  71.97±1.54  gauss  10.80±2.12
+  conv1  k=  45 (n=4) train  94.09±0.75  test  78.41±0.91  gauss  18.30±2.24
+  conv1  k=  60 (n=4) train  97.65±1.90  test  80.79±1.63  gauss  50.00±22.97
+  conv1  k=  75 (n=4) train  99.86±0.08  test  83.22±0.47  gauss  74.70±12.48
+  conv1  k= 100 (n=4) train  99.97±0.02  test  83.64±0.46  gauss  95.40±3.44
+  conv1  k= 200 (n=4) train  99.99±0.01  test  83.84±0.45  gauss  99.95±0.10
+  conv1  k= 432 (n=4) train  99.99±0.01  test  83.90±0.46  gauss  99.95±0.10
+  linear k=   1 (n=4) train  10.00±0.00  test  10.00±0.00  gauss   9.55±1.18
+  linear k=   2 (n=4) train  13.45±4.64  test  12.57±3.54  gauss  13.35±5.26
+  linear k=   5 (n=4) train  10.23±0.31  test  10.23±0.33  gauss   9.30±1.04
+  linear k=  10 (n=4) train  14.34±4.91  test  14.11±3.81  gauss  12.00±5.64
+  linear k=  20 (n=4) train  98.89±1.37  test  80.49±2.19  gauss  97.60±1.36
+  linear k=  30 (n=4) train  99.90±0.05  test  82.80±0.30  gauss  99.70±0.60
+  linear k=  32 (n=4) train  99.93±0.04  test  82.93±0.34  gauss  99.80±0.40
+  linear k=  45 (n=4) train  99.99±0.01  test  83.29±0.34  gauss  99.90±0.20
+  linear k=  60 (n=4) train  99.99±0.01  test  83.51±0.48  gauss  99.95±0.10
+  linear k=  75 (n=4) train  99.99±0.01  test  83.67±0.50  gauss  99.95±0.10
+  linear k= 100 (n=4) train  99.99±0.01  test  83.91±0.50  gauss  99.90±0.20
+  linear k= 200 (n=4) train 100.00±0.01  test  83.89±0.47  gauss  99.95±0.10
+  linear k= 650 (n=4) train  99.99±0.01  test  83.90±0.45  gauss  99.95±0.10
+AGGREGATE VERDICT: {"n_seeds": 4, "seeds": [0, 1, 2, 3], "criterion": "exists k: test >= unprojected-5 AND gauss < 40 (per seed)", "per_seed": {"0": {"final_unprojected": {"train": 100.0, "test": 84.48, "gauss": 100.0}, "conv1_pass": false, "conv1_best": null, "last_layer_pass": false}, "1": {"final_unprojected": {"train": 100.0, "test": 84.22, "gauss": 100.0}, "conv1_pass": false, "conv1_best": null, "last_layer_pass": false}, "2": {"final_unprojected": {"train": 100.0, "test": 84.49, "gauss": 100.0}, "conv1_pass": false, "conv1_best": null, "last_layer_pass": false}, "3": {"final_unprojected": {"train": 100.0, "test": 84.98, "gauss": 100.0}, "conv1_pass": false, "conv1_best": null, "last_layer_pass": false}}, "conv1_pass_count": 0, "conv1_pass_fraction": "0/4", "last_layer_pass_count": 0, "last_layer_pass_fraction": "0/4", "k_grid_added": [30, 60, 75], "paper_fig1a": {"k": 45, "train": "~94", "test": "~78", "gauss": "<30 (plot-read ~23)"}, "paper_fig1b": "no separation at any k"}
+/root/.cache/uv/archive-v0/KQhsQmTlOPp-HoX66e8_1/lib/python3.12/site-packages/trackio/utils.py:40: UserWarning: * Some logs could not be sent to the remote server (it may still be starting up). They have been saved locally and will be sent automatically next time you call: trackio.init(project="resnet20-fisher-memorization", space_id="GauravKarakoti/resnet20-fisher-memorization-trackio")
+  warnings.warn(message, *args, **kwargs)

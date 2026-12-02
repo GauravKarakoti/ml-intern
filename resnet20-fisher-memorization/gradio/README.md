@@ -48,14 +48,19 @@ Full conv1 sweep (mean ± std over 4 seeds; accuracy %):
   Gaussians are at 97.6 ± 1.4%, and by k = 30 everything is at full accuracy.
 - **The separation is real and clean.** At k = 30, test accuracy is 72.0% while the Gaussians sit at 10.8%, which is
   chance level.
-- **The "~5 points" window.** The claim's falsification rule asks for some k where test accuracy is within ~5 points of
-  the unprojected model while Gaussian accuracy is below ~40%. At k = 45 the Gaussian condition passes easily
-  (18.3% < 40%), but the test drop is 5.6–6.6 points per seed (mean 6.1), above a strict 5.0 reading. The paper's own
-  plot shows about the same drop (83 → 78). At k = 60 the mean test drop is 3.7 points, but Gaussian accuracy varies a
-  lot by seed (50.0 ± 23.0%), so whether some seeds meet both conditions at k = 60 depends on the per-seed rows
-  (`results_seed0..3.csv`). <!-- TODO before submitting: check results_seed*.csv at k = 60 (and 30-75) for seeds with Gaussians < 40% and test within 5 points, and state the per-seed outcome here. -->
+- **The "~5 points" window, checked per seed.** The claim's falsification rule asks for some k where test accuracy is
+  within ~5 points of the unprojected model while Gaussian accuracy is below ~40%. Checked on the per-seed rows
+  (`results_seed0..3.csv`) over k = 30–75: **no seed meets both conditions at any k in that range (0/4 seeds × 5 k
+  values), and which condition binds depends on the seed.** At k = 45 every seed passes the Gaussian condition
+  (16.0–21.0% < 40%) but every seed misses the test margin (drops 5.56–6.98 pts, mean 6.1; the original README range
+  "5.6–6.6" understated seed 1's 6.98). At k = 60 seeds 1–3 pass the test margin (drops 2.5–3.5 pts) but fail the
+  Gaussian condition (47.8/54.4/76.8%), while seed 0 passes the Gaussian condition (21.0%) but misses the test margin
+  by 0.95 pts (drop 5.95). At k = 75 and k = 30 the failures are unambiguous (Gaussians 60–90%, or test 11–15 pts
+  below unprojected). So the trade-off curve passes within ~1 point of the rule's corner without entering it; the
+  paper's own plot sits at the same corner (83 → 78).
 - **The exact k where memorization returns is not stable.** The transition is sharp, but where it falls differs by
-  seed (at k = 60 the per-seed Gaussian accuracy ranges from about 17% to 100%).
+  seed (at k = 60 the per-seed Gaussian accuracy ranges from about 17% to 100%; seeds 1–3 re-memorize earlier than
+  the original seed 0).
 
 ## Setup (as close to the paper as possible)
 
@@ -75,9 +80,11 @@ k grid: 1, 2, 5, 10, 20, 30, 45, 60, 75, 100, 200, 432 for conv1 and 1, 2, 5, 10
 - Four models: seed 0 is the original run (weights reused, Fisher and sweep recomputed on the extended grid) and seeds
   1–3 were trained fresh with the same recipe. The paper's appendix also averages n = 4 models.
 - The paper's numbers are read off a plot, so they are approximate.
-- The training script contains an extension loop (continue at the final lr if the Gaussians are not memorized). It was
-  not triggered in the first successful run: memorization was reached by about epoch 100.
-  <!-- TODO: confirm from the seed 1-3 logs whether the extension loop ran, and edit this line. -->
+- The training script contains an extension loop (continue at the final lr if the Gaussians are not memorized).
+  **Confirmed from the job log: it never triggered in any of the four runs.** Seeds 1–3 each reached ~100% train and
+  Gaussian accuracy by about epoch 100–110 (e.g. seed 1 at epoch 110: train 100.00, gauss 100.0), so the loop's
+  continuation condition was false at epoch 200 and it ran zero extension epochs; seed 0 was resumed from its
+  checkpoint and did no further training.
 
 ## What ran (every attempt)
 
@@ -98,7 +105,8 @@ from the exact copy that ran in that attempt in that one respect.
 - Environment: `requirements-repro.txt` (this Space)
 - Results: aggregated `results.csv` and `verdict.json`, per-seed `results_seed0..3.csv` and `verdict_seed0..3.json`, model
   weights and Fisher eigenvalue spectra for every seed (model repo)
-- Logs: `logs/` (all four attempts)
+- Logs: `logs/` — all four attempts plus the 4-seed job log (`four-seeds.log`) and the validation-sandbox output,
+  scrubbed by `scrub_logs.py` (tokens and request IDs redacted)
 - Agent trace: https://huggingface.co/datasets/GauravKarakoti/hf-chat-traces/blob/main/8b3bce0f.jsonl
 
 ## Agent and model used
