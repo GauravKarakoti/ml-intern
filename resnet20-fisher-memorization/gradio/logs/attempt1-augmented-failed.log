@@ -1,0 +1,104 @@
+# Full log of job 6b0fd1a96c5d61fff19592fc (ml-intern-fisher-resnet20-cifar10-fig1-repro, a10g-small, 2026-12-02 08:07:05Z, FAILED: Gaussian images not memorized under standard augmentation; assert in train() stopped the run before Fisher).
+# Retrieved via the Jobs log endpoint (tail cap 2000 lines; earliest returned line is the first uv download line). Scrubbed in place by gradio/scrub_logs.py on 2026-12-02 (redacted HF tokens and Hub request IDs, stripped progress bars, collapsed duplicate lines; see gradio/scrub_logs.py for the rules). No-op 0.00B trackio bar repeats collapsed during transcription; all unique lines retained.
+Downloading pyarrow (52.5MiB)
+Downloading networkx (2.0MiB)
+Downloading brotli (1.4MiB)
+Downloading pandas (11.5MiB)
+Downloading pillow (6.8MiB)
+Downloading nvidia-nvshmem-cu13 (129.1MiB)
+Downloading nvidia-cudnn-cu13 (495.1MiB)
+Downloading nvidia-cuda-runtime (2.2MiB)
+Downloading nvidia-nvjitlink (44.5MiB)
+Downloading trackio (3.0MiB)
+Downloading hf-xet (4.1MiB)
+Downloading sympy (6.0MiB)
+Downloading nvidia-cuda-cccl (3.9MiB)
+Downloading nvidia-cusparselt-cu13 (162.3MiB)
+Downloading uvloop (4.3MiB)
+Downloading numpy (15.0MiB)
+Downloading nvidia-cufft (208.1MiB)
+Downloading nvidia-cusparse (144.0MiB)
+Downloading triton (272.4MiB)
+Downloading nvidia-cuda-nvrtc (44.8MiB)
+Downloading nvidia-nccl-cu13 (206.0MiB)
+Downloading nvidia-cuda-cupti (11.4MiB)
+Downloading cuda-bindings (8.0MiB)
+Downloading nvidia-cufile (1.3MiB)
+Downloading torch (514.2MiB)
+Downloading nvidia-cublas (386.1MiB)
+Downloading nvidia-cusolver (217.4MiB)
+ Downloaded nvidia-cufile
+ Downloaded brotli
+ Downloaded nvidia-cuda-runtime
+ Downloaded trackio
+ Downloaded hf-xet
+ Downloaded networkx
+ Downloaded uvloop
+ Downloaded pillow
+ Downloaded cuda-bindings
+ Downloaded nvidia-cuda-cupti
+ Downloaded sympy
+ Downloaded numpy
+ Downloaded nvidia-cuda-cccl
+ Downloaded nvidia-cuda-nvrtc
+ Downloaded nvidia-nvjitlink
+ Downloaded pandas
+ Downloaded pyarrow
+ Downloaded nvidia-nvshmem-cu13
+ Downloaded nvidia-cusparse
+ Downloaded nvidia-cusparselt-cu13
+ Downloaded nvidia-cufft
+ Downloaded nvidia-nccl-cu13
+ Downloaded nvidia-cusolver
+ Downloaded triton
+ Downloaded nvidia-cublas
+ Downloaded nvidia-cudnn-cu13
+ Downloaded torch
+Installed 62 packages in 655ms
+* Trackio project initialized: resnet20-fisher-memorization
+* Trackio metrics will be synced to Hugging Face Bucket: https://huggingface.co/buckets/GauravKarakoti/resnet20-fisher-memorization-trackio-bucket
+* Creating new space: https://huggingface.co/spaces/GauravKarakoti/resnet20-fisher-memorization-trackio
+/root/.cache/uv/archive-v0/v48dwKwRqoyt8Xcs5OYQS/lib/python3.12/site-packages/trackio/utils.py:40: UserWarning: trackio.init() could not prepare Space 'GauravKarakoti/resnet20-fisher-memorization-trackio': Failed to create Space: Client error '402 Payment Required' for url 'https://huggingface.co/api/repos/create' (Request ID: <redacted>
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/402
+
+Static Spaces are free for everyone, but hosting Gradio and Docker Spaces on free cpu-basic requires a PRO subscription. Subscribe at https://huggingface.co/pro. Logging will continue in local fallback mode until the Space is reachable.
+  warnings.warn(message, *args, **kwargs)
+/root/.cache/uv/archive-v0/v48dwKwRqoyt8Xcs5OYQS/lib/python3.12/site-packages/trackio/utils.py:40: UserWarning: trackio.init() could not create a remote client for Space 'GauravKarakoti/resnet20-fisher-memorization-trackio': Could not connect to Space 'GauravKarakoti/resnet20-fisher-memorization-trackio'. Is it running?
+Space 'GauravKarakoti/resnet20-fisher-memorization-trackio' is not running yet.. Continuing with local fallback metadata lookups.
+  warnings.warn(message, *args, **kwargs)
+* Created new run: GauravKarakoti-1796198871
+== building data ==
+
+   (repeated 6 times)
+  [data] cifar train (50000, 3, 32, 32) test (10000, 3, 32, 32); gaussians (500, 3, 32, 32); labels decoupled (seed 0)
+ResNet-20 params: 269,722; conv1=432, linear=650
+== training ==
+epoch   0 loss 1.7375 train 45.55 test 46.03 gauss 11.8 (9.5s)
+epoch  10 loss 0.4836 train 82.32 test 80.28 gauss 10.6 (4.9s)
+epoch  20 loss 0.3750 train 85.94 test 83.07 gauss 12.0 (4.8s)
+epoch  30 loss 0.3260 train 86.70 test 83.84 gauss 9.4 (4.8s)
+epoch  40 loss 0.2972 train 90.72 test 86.74 gauss 11.0 (4.8s)
+epoch  50 loss 0.2757 train 91.39 test 87.42 gauss 11.6 (4.8s)
+epoch  60 loss 0.2588 train 90.79 test 87.35 gauss 12.2 (4.8s)
+epoch  70 loss 0.2531 train 91.78 test 87.41 gauss 11.2 (4.8s)
+epoch  80 loss 0.2508 train 88.50 test 85.25 gauss 11.6 (4.8s)
+epoch  90 loss 0.2423 train 91.90 test 87.56 gauss 12.2 (4.8s)
+epoch 100 loss 0.1616 train 96.16 test 91.37 gauss 11.2 (4.8s)
+epoch 110 loss 0.0914 train 97.72 test 91.61 gauss 11.8 (4.8s)
+epoch 120 loss 0.0728 train 98.31 test 91.73 gauss 11.8 (4.8s)
+epoch 130 loss 0.0637 train 98.45 test 91.61 gauss 10.6 (4.8s)
+epoch 140 loss 0.0578 train 98.51 test 91.31 gauss 12.4 (4.8s)
+epoch 150 loss 0.0508 train 98.77 test 91.67 gauss 12.6 (5.0s)
+epoch 160 loss 0.0447 train 98.92 test 91.89 gauss 14.6 (4.8s)
+epoch 170 loss 0.0419 train 98.92 test 91.70 gauss 13.6 (4.8s)
+epoch 180 loss 0.0420 train 98.93 test 91.85 gauss 12.8 (4.8s)
+epoch 190 loss 0.0416 train 98.97 test 91.81 gauss 13.8 (4.8s)
+epoch 199 loss 0.0411 train 98.97 test 91.72 gauss 12.8 (4.8s)
+FINAL UNPROJECTED: {"train": 98.96633663366336, "test": 91.72, "gauss": 12.8}
+Traceback (most recent call last):
+  File "<string>", line 626, in <module>
+  File "<string>", line 480, in main
+  File "<string>", line 444, in run_train_stage
+  File "<string>", line 259, in train
+AssertionError: model did not reach ~100% train accuracy: {'train': 98.96633663366336, 'test': 91.72, 'gauss': 12.8}
+* Some logs could not be sent to the Space directly: they were uploaded to the Hugging Face Bucket 'GauravKarakoti/resnet20-fisher-memorization-trackio-bucket' instead and will appear on the dashboard once the Space is running.

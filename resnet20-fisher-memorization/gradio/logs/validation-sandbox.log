@@ -1,0 +1,68 @@
+# Output of validation sandbox fisher-validate (job 6b0fd91d54072e8b71774683, a10g-small, 2026-12-02 ~09:56Z, terminated after validation completed).
+# PROVENANCE: sandbox containers do not expose their filesystem stdout through the Jobs log endpoint (it returns only the sbx-server banner), so this file is RECONSTRUCTED verbatim from the captured stdout fragments read during the session (grep of /work/smokeV16.log, /work/pip.log). Lines dropped only where the capture itself truncated; no content was edited. Scrubbed in place by gradio/scrub_logs.py on 2026-12-02 (redacted HF tokens and Hub request IDs, stripped progress bars, collapsed duplicate lines; see gradio/scrub_logs.py for the rules).
+sbx-server 0.7.0 listening on 0.0.0.0:<redacted> (mode: dedicated, auth: required, landlock: abi 6 [fs,refer,truncate,no_tcp_bind,ioctl_dev,scoped_abstract_unix])
+--- pip install torch datasets trackio huggingface_hub (tail of /work/pip.log) ---
+Installing collected packages: nvidia-cusparselt-cu13, mpmath, cuda-toolkit, brotli, websockets, uvloop, uvicorn, triton, sympy, setuptools, python-multipart, python-dotenv, pillow, orjson, nvidia-nvtx, nvidia-nvjitlink, nvidia-nccl-cu13, nvidia-cufile, nvidia-cuda-runtime, nvidia-cuda-nvrtc, nvidia-cuda-cupti, nvidia-cuda-cccl, networkx, MarkupSafe, httptools, cuda-pathfinder, watchfiles, starlette, nvidia-nvshmem-cu13, nvidia-cusparse, nvidia-cufft, nvidia-cublas, jinja2, cuda-bindings, nvidia-cusolver, nvidia-cudnn-cu13, trackio, torch
+--- python -c "import torch; print(torch.__version__, torch.cuda.is_available())" ---
+2.15.0+cu132 True
+--- python train_fisher.py --smoke --epochs 1 (v16, in-process Fisher stage; /work/smokeV16.log) ---
+[warn] trackio init failed (HfHubHTTPError: Client error '401 Unauthorized' for url 'https://huggingface.co/api/buckets/GauravKarakoti/resnet20-fisher-memorization-trackio-bucket-2' (Request ID: <redacted>
+== building data ==
+  [data] cifar train (50000, 3, 32, 32) test (10000, 3, 32, 32); gaussians (500, 3, 32, 32); labels decoupled (seed 0)
+ResNet-20 params: 269,722; conv1=432, linear=650
+== training ==
+epoch   0 loss 1.7076 train 44.67 test 44.42 gauss 9.2 (9.1s)
+[extend 10] train 88.90 gauss 13.0
+[extend 20] train 92.74 gauss 25.2
+[extend 30] train 86.56 gauss 24.2
+[extend 40] train 93.89 gauss 44.4
+[extend 50] train 91.83 gauss 53.2
+[extend 60] train 95.80 gauss 81.4
+[extend 70] train 96.04 gauss 79.2
+[extend 80] train 97.09 gauss 74.0
+[extend 90] train 92.05 gauss 60.6
+[extend 100] train 99.98 gauss 99.6
+FINAL UNPROJECTED: {"train": 99.97821782178218, "test": 83.92, "gauss": 99.6}
+  [fisher-check] |vmap grad - autograd grad|_max = 1.714e-06
+  [fisher-mem] c=0 1.25 GiB
+  [fisher-mem] c=1 1.25 GiB
+  [fisher-mem] c=2 1.25 GiB
+  [fisher-mem] c=3 1.25 GiB
+  [fisher-mem] c=4 1.25 GiB
+  [fisher-mem] c=5 1.25 GiB
+  [fisher-mem] c=6 1.25 GiB
+  [fisher-mem] c=7 1.25 GiB
+  [fisher-mem] c=8 1.25 GiB
+  [fisher-mem] c=9 1.25 GiB
+  [fisher] 1024 samples x 10 classes -> F 432x432, 13.0s (8 batches)
+  [fisher] top-5 eigenvalues: [0.04535091 0.07683463 0.0826508  0.10427353 0.19315499]
+  [fisher-check] |vmap grad - autograd grad|_max = 1.688e-06
+  [fisher-mem] c=0 0.98 GiB
+  [fisher-mem] c=1 0.98 GiB
+  [fisher-mem] c=2 0.98 GiB
+  [fisher-mem] c=3 0.98 GiB
+  [fisher-mem] c=4 0.98 GiB
+  [fisher-mem] c=5 0.98 GiB
+  [fisher-mem] c=6 0.98 GiB
+  [fisher-mem] c=7 0.98 GiB
+  [fisher-mem] c=8 0.98 GiB
+  [fisher-mem] c=9 0.98 GiB
+  [fisher] 1024 samples x 10 classes -> F 650x650, 11.5s (8 batches)
+  [fisher] top-5 eigenvalues: [0.03548055 0.03875491 0.04736754 0.05949565 0.10775775]
+  [conv1] k=   1 train 40.76 test 38.81 gauss 9.6 (3.4s)
+  [conv1] k=  45 train 87.71 test 74.71 gauss 18.2 (2.8s)
+  [linear] k=   1 train 10.00 test 10.00 gauss 12.0 (2.8s)
+  [linear] k=  45 train 83.05 test 65.43 gauss 67.4 (2.8s)
+VERDICT: {
+  "criterion": "exists k: test >= unprojected-5 AND gauss < 40",
+  "conv1_pass": false,
+  "conv1_best": null,
+  "last_layer_pass": false,
+  "paper_fig1a": {"k": 45, "train": "~94", "test": "~78", "gauss": "<30 (plot-read ~23)"},
+  "paper_fig1b": "no separation at any k"
+}
+[gpu] peak memory allocated: 2.21 GiB
+== DONE ==
+--- smokeV16.log mid-run captures (already covered by the tail above) ---
+epoch   0 loss 1.7076 train 44.67 test 44.42 gauss 9.2 (9.1s)
+  (GPU util 100%, 1890 MiB during training)

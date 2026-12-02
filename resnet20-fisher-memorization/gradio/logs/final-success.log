@@ -1,0 +1,177 @@
+# Full log of job 6b0fdc276c5d61fff195b187 (ml-intern-fisher-resnet20-fig1-final, a10g-small, 2026-12-02 08:51:51Z, SUCCESSFUL run; job exited with an error only in the final artifact self-upload).
+# Retrieved via the Jobs log endpoint (tail cap 2000 lines); the earliest line the endpoint returns is the first uv download line. Scrubbed in place by gradio/scrub_logs.py on 2026-12-02 (redacted HF tokens and Hub request IDs, stripped progress bars, collapsed duplicate lines; see gradio/scrub_logs.py for the rules).
+Downloading numpy (15.0MiB)
+Downloading nvidia-cusparselt-cu13 (162.3MiB)
+Downloading nvidia-cufile (1.3MiB)
+Downloading brotli (1.4MiB)
+Downloading nvidia-nccl-cu13 (206.0MiB)
+Downloading hf-xet (4.1MiB)
+Downloading uvloop (4.3MiB)
+Downloading torch (514.2MiB)
+Downloading nvidia-cusolver (217.4MiB)
+Downloading pyarrow (52.5MiB)
+Downloading trackio (3.0MiB)
+Downloading nvidia-cuda-nvrtc (44.8MiB)
+Downloading sympy (6.0MiB)
+Downloading nvidia-cusparse (144.0MiB)
+Downloading nvidia-cublas (386.1MiB)
+Downloading networkx (2.0MiB)
+Downloading pillow (6.8MiB)
+Downloading nvidia-cufft (208.1MiB)
+Downloading nvidia-cuda-cupti (11.4MiB)
+Downloading cuda-bindings (8.0MiB)
+Downloading nvidia-nvshmem-cu13 (129.1MiB)
+Downloading nvidia-cuda-runtime (2.2MiB)
+Downloading nvidia-nvjitlink (44.5MiB)
+Downloading triton (272.4MiB)
+Downloading nvidia-cudnn-cu13 (495.1MiB)
+Downloading pandas (11.5MiB)
+Downloading nvidia-cuda-cccl (3.9MiB)
+ Downloaded nvidia-cufile
+ Downloaded brotli
+ Downloaded nvidia-cuda-runtime
+ Downloaded networkx
+ Downloaded hf-xet
+ Downloaded trackio
+ Downloaded uvloop
+ Downloaded pillow
+ Downloaded cuda-bindings
+ Downloaded nvidia-cuda-cupti
+ Downloaded sympy
+ Downloaded numpy
+ Downloaded nvidia-cuda-cccl
+ Downloaded nvidia-nvjitlink
+ Downloaded nvidia-cuda-nvrtc
+ Downloaded pandas
+ Downloaded pyarrow
+ Downloaded nvidia-nvshmem-cu13
+ Downloaded nvidia-cusparse
+ Downloaded nvidia-cusparselt-cu13
+ Downloaded nvidia-nccl-cu13
+ Downloaded nvidia-cufft
+ Downloaded nvidia-cusolver
+ Downloaded triton
+ Downloaded nvidia-cublas
+ Downloaded nvidia-cudnn-cu13
+ Downloaded torch
+Installed 62 packages in 671ms
+* Auto-generated bucket GauravKarakoti/resnet20-fisher-memorization-trackio-bucket already exists; using GauravKarakoti/resnet20-fisher-memorization-trackio-bucket-2 instead
+* Trackio project initialized: resnet20-fisher-memorization
+* Trackio metrics will be synced to Hugging Face Bucket: https://huggingface.co/buckets/GauravKarakoti/resnet20-fisher-memorization-trackio-bucket-2
+* Creating new space: https://huggingface.co/spaces/GauravKarakoti/resnet20-fisher-memorization-trackio
+/root/.cache/uv/archive-v0/7QZ85Roy913AquHJA6Hkf/lib/python3.12/site-packages/trackio/utils.py:40: UserWarning: trackio.init() could not prepare Space 'GauravKarakoti/resnet20-fisher-memorization-trackio': Failed to create Space: Client error '402 Payment Required' for url 'https://huggingface.co/api/repos/create' (Request ID: <redacted>
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/402
+
+Static Spaces are free for everyone, but hosting Gradio and Docker Spaces on free cpu-basic requires a PRO subscription. Subscribe at https://huggingface.co/pro. Logging will continue in local fallback mode until the Space is reachable.
+  warnings.warn(message, *args, **kwargs)
+/root/.cache/uv/archive-v0/7QZ85Roy913AquHJA6Hkf/lib/python3.12/site-packages/trackio/utils.py:40: UserWarning: trackio.init() could not create a remote client for Space 'GauravKarakoti/resnet20-fisher-memorization-trackio': Could not connect to Space 'GauravKarakoti/resnet20-fisher-memorization-trackio'. Is it running?
+Space 'GauravKarakoti/resnet20-fisher-memorization-trackio' is not running yet.. Continuing with local fallback metadata lookups.
+  warnings.warn(message, *args, **kwargs)
+* Created new run: GauravKarakoti-1796201544
+== building data ==
+
+   (repeated 6 times)
+  [data] cifar train (50000, 3, 32, 32) test (10000, 3, 32, 32); gaussians (500, 3, 32, 32); labels decoupled (seed 0)
+ResNet-20 params: 269,722; conv1=432, linear=650
+== training ==
+epoch   0 loss 1.6951 train 46.79 test 46.68 gauss 12.2 (9.4s)
+epoch  10 loss 0.3334 train 84.03 test 75.21 gauss 9.6 (4.7s)
+epoch  20 loss 0.1791 train 89.50 test 77.10 gauss 19.2 (4.7s)
+epoch  30 loss 0.1376 train 96.21 test 81.11 gauss 24.8 (4.7s)
+epoch  40 loss 0.1190 train 95.96 test 80.25 gauss 52.6 (4.6s)
+epoch  50 loss 0.1052 train 88.34 test 74.20 gauss 60.2 (4.8s)
+epoch  60 loss 0.0978 train 95.91 test 79.94 gauss 42.0 (4.7s)
+epoch  70 loss 0.0963 train 93.99 test 78.67 gauss 77.8 (4.7s)
+epoch  80 loss 0.0923 train 95.93 test 80.63 gauss 86.4 (4.6s)
+epoch  90 loss 0.0806 train 95.88 test 79.50 gauss 82.2 (4.6s)
+epoch 100 loss 0.0293 train 99.99 test 83.61 gauss 100.0 (4.6s)
+epoch 110 loss 0.0024 train 100.00 test 84.38 gauss 100.0 (4.7s)
+epoch 120 loss 0.0017 train 100.00 test 84.61 gauss 100.0 (4.7s)
+epoch 130 loss 0.0015 train 100.00 test 84.60 gauss 100.0 (4.6s)
+epoch 140 loss 0.0014 train 100.00 test 84.67 gauss 100.0 (4.7s)
+epoch 150 loss 0.0013 train 100.00 test 84.51 gauss 100.0 (4.8s)
+epoch 160 loss 0.0013 train 100.00 test 84.53 gauss 100.0 (4.7s)
+epoch 170 loss 0.0013 train 100.00 test 84.58 gauss 100.0 (4.7s)
+epoch 180 loss 0.0012 train 100.00 test 84.48 gauss 100.0 (4.7s)
+epoch 190 loss 0.0013 train 100.00 test 84.44 gauss 100.0 (4.6s)
+epoch 199 loss 0.0013 train 100.00 test 84.48 gauss 100.0 (4.7s)
+FINAL UNPROJECTED: {"train": 100.0, "test": 84.48, "gauss": 100.0}
+training took 775s
+checkpoint saved
+== Fisher stage: loaded checkpoint; unprojected {"train": 100.0, "test": 84.48, "gauss": 100.0}
+  [data] cifar train (50000, 3, 32, 32) test (10000, 3, 32, 32); gaussians (500, 3, 32, 32); labels decoupled (seed 0)
+== Fisher: conv1 (first layer, Fig 1A) ==
+  [fisher-check] |vmap grad - autograd grad|_max = 7.713e-10
+  [fisher-mem] c=0 1.25 GiB
+  [fisher-mem] c=1 1.25 GiB
+  [fisher-mem] c=2 1.25 GiB
+  [fisher-mem] c=3 1.25 GiB
+  [fisher-mem] c=4 1.25 GiB
+  [fisher-mem] c=5 1.25 GiB
+  [fisher-mem] c=6 1.25 GiB
+  [fisher-mem] c=7 1.25 GiB
+  [fisher-mem] c=8 1.25 GiB
+  [fisher-mem] c=9 1.25 GiB
+  [fisher] 50500 samples x 10 classes -> F 432x432, 708.5s (395 batches)
+  [fisher] top-5 eigenvalues: [0.00967139 0.01127224 0.01466532 0.01697905 0.02202355]
+== Fisher: linear (last layer, Fig 1B) ==
+/root/.cache/uv/archive-v0/7QZ85Roy913AquHJA6Hkf/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+  [fisher-check] |vmap grad - autograd grad|_max = 9.823e-10
+  [fisher-mem] c=0 0.98 GiB
+  [fisher-mem] c=1 0.98 GiB
+  [fisher-mem] c=2 0.98 GiB
+  [fisher-mem] c=3 0.98 GiB
+  [fisher-mem] c=4 0.98 GiB
+  [fisher-mem] c=5 0.98 GiB
+  [fisher-mem] c=6 0.98 GiB
+  [fisher-mem] c=7 0.98 GiB
+  [fisher-mem] c=8 0.98 GiB
+  [fisher-mem] c=9 0.98 GiB
+  [fisher] 50500 samples x 10 classes -> F 650x650, 642.8s (395 batches)
+  [fisher] top-5 eigenvalues: [0.00479866 0.00541822 0.00564843 0.00662796 0.0070351 ]
+== k-sweep conv1 ==
+  [conv1] k=   1 train 44.08 test 43.09 gauss 7.8 (3.4s)
+  [conv1] k=   2 train 43.52 test 42.01 gauss 11.4 (2.8s)
+  [conv1] k=   5 train 58.69 test 54.25 gauss 10.0 (2.8s)
+  [conv1] k=  10 train 65.29 test 60.33 gauss 8.6 (2.8s)
+  [conv1] k=  20 train 70.67 test 64.37 gauss 8.2 (2.8s)
+  [conv1] k=  45 train 94.36 test 78.62 gauss 17.0 (2.8s)
+  [conv1] k= 100 train 99.99 test 83.90 gauss 90.8 (2.8s)
+  [conv1] k= 200 train 100.00 test 84.25 gauss 100.0 (2.8s)
+  [conv1] k= 432 train 100.00 test 84.24 gauss 100.0 (2.8s)
+== k-sweep linear ==
+  [linear] k=   1 train 10.00 test 10.00 gauss 7.8 (2.8s)
+  [linear] k=   2 train 10.14 test 10.15 gauss 11.2 (2.8s)
+  [linear] k=   5 train 10.29 test 10.23 gauss 7.8 (2.8s)
+  [linear] k=  10 train 11.64 test 12.79 gauss 9.2 (2.8s)
+  [linear] k=  20 train 99.51 test 81.63 gauss 97.0 (2.8s)
+  [linear] k=  32 train 99.99 test 83.34 gauss 100.0 (2.8s)
+  [linear] k=  45 train 99.99 test 83.56 gauss 100.0 (2.8s)
+  [linear] k= 100 train 100.00 test 84.34 gauss 100.0 (2.8s)
+  [linear] k= 200 train 100.00 test 84.26 gauss 100.0 (2.8s)
+  [linear] k= 650 train 100.00 test 84.24 gauss 100.0 (2.8s)
+  [sanity] conv1 k=full test 84.24 vs unprojected 84.48 (gap 0.24)
+  [sanity] linear k=full test 84.24 vs unprojected 84.48 (gap 0.24)
+VERDICT: {
+  "criterion": "exists k: test >= unprojected-5 AND gauss < 40",
+  "conv1_pass": false,
+  "conv1_best": null,
+  "last_layer_pass": false,
+  "paper_fig1a": {
+    "k": 45,
+    "train": "~94",
+    "test": "~78",
+    "gauss": "<30 (plot-read ~23)"
+  },
+  "paper_fig1b": "no separation at any k"
+}
+Traceback (most recent call last):
+  File "<string>", line 651, in <module>
+  File "<string>", line 579, in main
+  File "<string>", line 622, in push_artifacts
+NameError: name '__file__' is not defined. Did you mean: '__name__'?
+/root/.cache/uv/archive-v0/7QZ85Roy913AquHJA6Hkf/lib/python3.12/site-packages/trackio/utils.py:40: UserWarning: trackio could not upload buffered logs to Bucket 'GauravKarakoti/resnet20-fisher-memorization-trackio-bucket-2': Network error: Request error: HTTP status client error (404 Not Found), domain: https://huggingface.co/api/buckets/GauravKarakoti/resnet20-fisher-memorization-trackio-bucket-2/xet-write-token. It will retry later if possible.
+  warnings.warn(message, *args, **kwargs)
+/root/.cache/uv/archive-v0/7QZ85Roy913AquHJA6Hkf/lib/python3.12/site-packages/trackio/utils.py:40: UserWarning: * Some logs could not be sent to the remote server (it may still be starting up). They have been saved locally and will be sent automatically next time you call: trackio.init(project="resnet20-fisher-memorization", space_id="GauravKarakoti/resnet20-fisher-memorization-trackio")
+  warnings.warn(message, *args, **kwargs)

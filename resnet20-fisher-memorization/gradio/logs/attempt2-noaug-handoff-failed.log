@@ -1,0 +1,106 @@
+# Full log of job 6b0fd57c6c5d61fff1959ded (ml-intern-fisher-resnet20-fig1-noaug, a10g-small, 2026-12-02 08:23:24Z, FAILED at the train->Fisher stage handoff: os.execv re-exec launched 'python -c "--push"' because the script runs via stdin and sys.argv[0] is not a file. Training itself succeeded: 100.0/84.24/100.0).
+# Retrieved via the Jobs log endpoint (tail cap 2000 lines; earliest returned line is the first uv download line). Scrubbed in place by gradio/scrub_logs.py on 2026-12-02 (redacted HF tokens and Hub request IDs, stripped progress bars, collapsed duplicate lines; see gradio/scrub_logs.py for the rules). No-op 0.00B trackio bar repeats collapsed during transcription; all unique lines retained.
+Downloading nvidia-cusolver (217.4MiB)
+Downloading brotli (1.4MiB)
+Downloading nvidia-cuda-runtime (2.2MiB)
+Downloading uvloop (4.3MiB)
+Downloading torch (514.2MiB)
+Downloading nvidia-cudnn-cu13 (495.1MiB)
+Downloading pandas (11.5MiB)
+Downloading nvidia-nccl-cu13 (206.0MiB)
+Downloading nvidia-nvjitlink (44.5MiB)
+Downloading networkx (2.0MiB)
+Downloading nvidia-cusparselt-cu13 (162.3MiB)
+Downloading nvidia-cuda-nvrtc (44.8MiB)
+Downloading pillow (6.8MiB)
+Downloading nvidia-cufile (1.3MiB)
+Downloading hf-xet (4.1MiB)
+Downloading pyarrow (52.5MiB)
+Downloading sympy (6.0MiB)
+Downloading nvidia-cuda-cccl (3.9MiB)
+Downloading nvidia-cufft (208.1MiB)
+Downloading cuda-bindings (8.0MiB)
+Downloading numpy (15.0MiB)
+Downloading nvidia-cublas (386.1MiB)
+Downloading nvidia-cuda-cupti (11.4MiB)
+Downloading triton (272.4MiB)
+Downloading nvidia-nvshmem-cu13 (129.1MiB)
+Downloading nvidia-cusparse (144.0MiB)
+Downloading trackio (3.0MiB)
+ Downloaded nvidia-cufile
+ Downloaded brotli
+ Downloaded nvidia-cuda-runtime
+ Downloaded trackio
+ Downloaded hf-xet
+ Downloaded networkx
+ Downloaded uvloop
+ Downloaded pillow
+ Downloaded cuda-bindings
+ Downloaded nvidia-cuda-cupti
+ Downloaded sympy
+ Downloaded numpy
+ Downloaded nvidia-cuda-cccl
+ Downloaded nvidia-nvjitlink
+ Downloaded nvidia-cuda-nvrtc
+ Downloaded pandas
+ Downloaded pyarrow
+ Downloaded nvidia-nvshmem-cu13
+ Downloaded nvidia-cusparse
+ Downloaded nvidia-cusparselt-cu13
+ Downloaded nvidia-nccl-cu13
+ Downloaded nvidia-cufft
+ Downloaded nvidia-cusolver
+ Downloaded triton
+ Downloaded nvidia-cublas
+ Downloaded nvidia-cudnn-cu13
+ Downloaded torch
+Installed 62 packages in 1.54s
+* Auto-generated bucket GauravKarakoti/resnet20-fisher-memorization-trackio-bucket already exists; using GauravKarakoti/resnet20-fisher-memorization-trackio-bucket-2 instead
+* Trackio project initialized: resnet20-fisher-memorization
+* Trackio metrics will be synced to Hugging Face Bucket: https://huggingface.co/buckets/GauravKarakoti/resnet20-fisher-memorization-trackio-bucket-2
+* Creating new space: https://huggingface.co/spaces/GauravKarakoti/resnet20-fisher-memorization-trackio
+/root/.cache/uv/archive-v0/gHkIGTXoqVslRdJgov0Y-/lib/python3.12/site-packages/trackio/utils.py:40: UserWarning: trackio.init() could not prepare Space 'GauravKarakoti/resnet20-fisher-memorization-trackio': Failed to create Space: Client error '402 Payment Required' for url 'https://huggingface.co/api/repos/create' (Request ID: <redacted>
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/402
+
+Static Spaces are free for everyone, but hosting Gradio and Docker Spaces on free cpu-basic requires a PRO subscription. Subscribe at https://huggingface.co/pro. Logging will continue in local fallback mode until the Space is reachable.
+  warnings.warn(message, *args, **kwargs)
+/root/.cache/uv/archive-v0/gHkIGTXoqVslRdJgov0Y-/lib/python3.12/site-packages/trackio/utils.py:40: UserWarning: trackio.init() could not create a remote client for Space 'GauravKarakoti/resnet20-fisher-memorization-trackio': Could not connect to Space 'GauravKarakoti/resnet20-fisher-memorization-trackio'. Is it running?
+Space 'GauravKarakoti/resnet20-fisher-memorization-trackio' is not running yet.. Continuing with local fallback metadata lookups.
+  warnings.warn(message, *args, **kwargs)
+* Created new run: GauravKarakoti-1796199838
+== building data ==
+
+   (repeated 6 times)
+  [data] cifar train (50000, 3, 32, 32) test (10000, 3, 32, 32); gaussians (500, 3, 32, 32); labels decoupled (seed 0)
+ResNet-20 params: 269,722; conv1=432, linear=650
+== training ==
+epoch   0 loss 1.6963 train 38.51 test 38.66 gauss 11.8 (9.2s)
+epoch  10 loss 0.3242 train 85.68 test 75.94 gauss 15.2 (4.7s)
+epoch  20 loss 0.1695 train 91.52 test 77.70 gauss 17.4 (4.6s)
+epoch  30 loss 0.1305 train 90.41 test 75.93 gauss 23.4 (4.6s)
+epoch  40 loss 0.1183 train 94.61 test 79.54 gauss 64.4 (4.6s)
+epoch  50 loss 0.0924 train 94.24 test 78.90 gauss 72.0 (4.6s)
+epoch  60 loss 0.1068 train 92.92 test 77.52 gauss 66.0 (4.6s)
+epoch  70 loss 0.0802 train 97.16 test 80.07 gauss 79.8 (4.6s)
+epoch  80 loss 0.0962 train 96.75 test 80.21 gauss 87.6 (4.6s)
+epoch  90 loss 0.0794 train 95.29 test 79.05 gauss 79.6 (4.6s)
+epoch 100 loss 0.0260 train 99.96 test 83.38 gauss 100.0 (4.6s)
+epoch 110 loss 0.0024 train 100.00 test 84.04 gauss 100.0 (4.6s)
+epoch 120 loss 0.0017 train 100.00 test 84.15 gauss 100.0 (4.6s)
+epoch 130 loss 0.0015 train 100.00 test 84.12 gauss 100.0 (4.6s)
+epoch 140 loss 0.0014 train 100.00 test 84.25 gauss 100.0 (4.6s)
+epoch 150 loss 0.0013 train 100.00 test 84.21 gauss 100.0 (4.6s)
+epoch 160 loss 0.0013 train 100.00 test 84.26 gauss 100.0 (4.6s)
+epoch 170 loss 0.0013 train 100.00 test 84.22 gauss 100.0 (4.7s)
+epoch 180 loss 0.0013 train 100.00 test 84.22 gauss 100.0 (4.6s)
+epoch 190 loss 0.0013 train 100.00 test 84.20 gauss 100.0 (4.6s)
+epoch 199 loss 0.0013 train 100.00 test 84.24 gauss 100.0 (4.6s)
+FINAL UNPROJECTED: {"train": 100.0, "test": 84.24, "gauss": 100.0}
+training took 770s
+checkpoint saved
+== training stage done; re-exec in a fresh process for the Fisher stage (functorch grad-in-vmap retains its autograd graph per call in a post-training process) ==
+/root/.cache/uv/archive-v0/gHkIGTXoqVslRdJgov0Y-/lib/python3.12/site-packages/trackio/utils.py:40: UserWarning: * Some logs could not be sent to the remote server (it may still be starting up). They have been saved locally and will be sent automatically next time you call: trackio.init(project="resnet20-fisher-memorization", space_id="GauravKarakoti/resnet20-fisher-memorization-trackio")
+  warnings.warn(message, *args, **kwargs)
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+NameError: name 'push' is not defined

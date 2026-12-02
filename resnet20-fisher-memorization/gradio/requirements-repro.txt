@@ -1,10 +1,22 @@
-# Environment used for the reproduction run (versions as reported by ML Intern's job).
-# Python 3.12, GPU: NVIDIA A10G (HF Jobs flavor a10g-small).
-# To rerun: python train_fisher.py
-torch==2.15.0          # CUDA build cu132
-torchvision==0.29.2
+# Exact environment for gradio/train_fisher.py (the successful run, job
+# 6b0fdc276c5d61fff195b187, uv on python 3.12).
+#
+# NOTE ON PROVENANCE: the final job log prints only "Installed 62 packages in
+# 671ms" -- the Jobs log endpoint does not record resolved versions. These
+# pins are therefore the versions of the identical dependency set
+# (with_deps: torch, datasets, trackio, huggingface_hub) re-resolved on
+# 2026-12-02 ~10:20 UTC, minutes after the run, by the same latest-stable
+# resolution policy (verified in the log-archive sandbox:
+# /work/scrub.log VERSION lines).
+#
+# Hardware note: the training job ran on a10g-small with the CUDA build of
+# torch (the job log shows a 514.2 MiB torch wheel + nvidia-* wheels).
+torch==2.15.0
+datasets==5.2.0
 trackio==0.46.0
-datasets
-huggingface_hub
-numpy
-pandas
+huggingface_hub==2.5.0
+
+# transitive packages referenced by the job log (informational)
+numpy==2.5.5
+pyarrow==26.0.1
+pandas==3.1.2
