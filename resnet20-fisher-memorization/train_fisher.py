@@ -259,7 +259,7 @@ def train(model, data, args, trackio_mod):
     tr = eval_accuracy(model, xtrain, ytrain)
     g = eval_accuracy(model, xgauss, gauss_lab)
     extra = 0
-    while (tr < 99.9 or g < 99.0) and extra < 100:
+    while (tr < 99.9 or g < 99.0) and extra < 100 and not args.smoke:
         model.train()
         for xb, yb in batched_crop_pad4_flip(xtrain, ytrain, args.batch_size,
                                              drop_last=True, aug=args.augment):

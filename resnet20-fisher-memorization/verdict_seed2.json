@@ -1,0 +1,199 @@
+{
+  "final_unprojected": {
+    "train": 100.0,
+    "test": 84.49,
+    "gauss": 100.0
+  },
+  "rows_conv1": [
+    {
+      "layer": "conv1",
+      "k": 1,
+      "train": 50.378,
+      "test": 48.45,
+      "gauss": 10.6
+    },
+    {
+      "layer": "conv1",
+      "k": 2,
+      "train": 52.322,
+      "test": 49.11,
+      "gauss": 11.2
+    },
+    {
+      "layer": "conv1",
+      "k": 5,
+      "train": 62.672,
+      "test": 58.43,
+      "gauss": 9.6
+    },
+    {
+      "layer": "conv1",
+      "k": 10,
+      "train": 67.798,
+      "test": 62.76,
+      "gauss": 10.8
+    },
+    {
+      "layer": "conv1",
+      "k": 20,
+      "train": 60.024,
+      "test": 55.38,
+      "gauss": 10.4
+    },
+    {
+      "layer": "conv1",
+      "k": 30,
+      "train": 79.052,
+      "test": 69.78,
+      "gauss": 9.2
+    },
+    {
+      "layer": "conv1",
+      "k": 45,
+      "train": 94.812,
+      "test": 78.29,
+      "gauss": 21.0
+    },
+    {
+      "layer": "conv1",
+      "k": 60,
+      "train": 99.562,
+      "test": 82.03,
+      "gauss": 54.4
+    },
+    {
+      "layer": "conv1",
+      "k": 75,
+      "train": 99.91,
+      "test": 82.83,
+      "gauss": 70.8
+    },
+    {
+      "layer": "conv1",
+      "k": 100,
+      "train": 99.956,
+      "test": 83.4,
+      "gauss": 96.2
+    },
+    {
+      "layer": "conv1",
+      "k": 200,
+      "train": 99.986,
+      "test": 83.79,
+      "gauss": 100.0
+    },
+    {
+      "layer": "conv1",
+      "k": 432,
+      "train": 99.984,
+      "test": 83.78,
+      "gauss": 100.0
+    }
+  ],
+  "rows_lastlayer": [
+    {
+      "layer": "linear",
+      "k": 1,
+      "train": 10.0,
+      "test": 10.0,
+      "gauss": 10.0
+    },
+    {
+      "layer": "linear",
+      "k": 2,
+      "train": 19.926,
+      "test": 17.6,
+      "gauss": 21.2
+    },
+    {
+      "layer": "linear",
+      "k": 5,
+      "train": 10.008,
+      "test": 10.02,
+      "gauss": 10.0
+    },
+    {
+      "layer": "linear",
+      "k": 10,
+      "train": 10.144,
+      "test": 10.17,
+      "gauss": 10.0
+    },
+    {
+      "layer": "linear",
+      "k": 20,
+      "train": 99.622,
+      "test": 81.77,
+      "gauss": 99.6
+    },
+    {
+      "layer": "linear",
+      "k": 30,
+      "train": 99.908,
+      "test": 82.91,
+      "gauss": 100.0
+    },
+    {
+      "layer": "linear",
+      "k": 32,
+      "train": 99.934,
+      "test": 82.99,
+      "gauss": 100.0
+    },
+    {
+      "layer": "linear",
+      "k": 45,
+      "train": 99.974,
+      "test": 83.28,
+      "gauss": 100.0
+    },
+    {
+      "layer": "linear",
+      "k": 60,
+      "train": 99.984,
+      "test": 83.25,
+      "gauss": 100.0
+    },
+    {
+      "layer": "linear",
+      "k": 75,
+      "train": 99.986,
+      "test": 83.4,
+      "gauss": 100.0
+    },
+    {
+      "layer": "linear",
+      "k": 100,
+      "train": 99.984,
+      "test": 83.65,
+      "gauss": 100.0
+    },
+    {
+      "layer": "linear",
+      "k": 200,
+      "train": 99.99,
+      "test": 83.77,
+      "gauss": 100.0
+    },
+    {
+      "layer": "linear",
+      "k": 650,
+      "train": 99.984,
+      "test": 83.78,
+      "gauss": 100.0
+    }
+  ],
+  "verdict": {
+    "criterion": "exists k: test >= unprojected-5 AND gauss < 40",
+    "conv1_pass": false,
+    "conv1_best": null,
+    "last_layer_pass": false,
+    "paper_fig1a": {
+      "k": 45,
+      "train": "~94",
+      "test": "~78",
+      "gauss": "<30 (plot-read ~23)"
+    },
+    "paper_fig1b": "no separation at any k"
+  }
+}
