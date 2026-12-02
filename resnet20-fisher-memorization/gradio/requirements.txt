@@ -2,3 +2,4 @@ gradio
 pandas
 matplotlib
 huggingface_hub
+spaces

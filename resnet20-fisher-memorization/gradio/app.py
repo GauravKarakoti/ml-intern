@@ -11,6 +11,11 @@ import pandas as pd
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+import spaces
+
+@spaces.GPU
+def _gpu_stub():
+    return None
 
 REPO = "GauravKarakoti/resnet20-fisher-memorization"
 
