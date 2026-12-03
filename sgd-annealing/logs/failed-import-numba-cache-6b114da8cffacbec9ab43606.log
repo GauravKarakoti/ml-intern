@@ -1,0 +1,32 @@
+# Failed job (import-time failure) — job 6b114da8cffacbec9ab43606
+# Hardware: cpu-basic. Date: 2026-12-03. Log: https://huggingface.co/jobs/GauravKarakoti/6b114da8cffacbec9ab43606
+# Script: repro_fig3.py v2 (numba @njit(cache=True)).
+# Outcome: died at import (5s), nothing submitted-computed. Root cause: the uv
+# runner inlines the script via stdin ('<string>'), so numba's cache=True has
+# no file locator. Fix applied in v3: dropped cache=True.
+# Scrub: reviewed for credentials/tokens/PII before upload; none present,
+# nothing removed. The uv cache hash in the traceback is an ephemeral
+# container-internal path and is retained for traceback context.
+---
+Downloading numpy (15.0MiB)
+Downloading numba (3.7MiB)
+Downloading llvmlite (56.9MiB)
+Downloading hf-xet (4.1MiB)
+ Downloaded hf-xet
+ Downloaded llvmlite
+ Downloaded numba
+ Downloaded numpy
+Installed 18 packages in 46ms
+Traceback (most recent call last):
+  File "<string>", line 59, in <module>
+  File "/root/.cache/uv/archive-v0/TjDyDc7qg_X0-ImHHVdh-/lib/python3.12/site-packages/numba/core/decorators.py", line 227, in wrapper
+    disp.enable_caching()
+  File "/root/.cache/uv/archive-v0/TjDyDc7qg_X0-ImHHVdh-/lib/python3.12/site-packages/numba/core/dispatcher.py", line 822, in enable_caching
+    self._cache = FunctionCache(self.py_func)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/uv/archive-v0/TjDyDc7qg_X0-ImHHVdh-/lib/python3.12/site-packages/numba/core/caching.py", line 717, in __init__
+    self._impl = self._impl_class(py_func)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/uv/archive-v0/TjDyDc7qg_X0-ImHHVdh-/lib/python3.12/site-packages/numba/core/caching.py", line 453, in __init__
+    raise RuntimeError("cannot cache function %r: no locator available "
+RuntimeError: cannot cache function '_run_seed': no locator available for file '<string>'

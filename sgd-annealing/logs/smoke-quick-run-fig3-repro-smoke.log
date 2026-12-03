@@ -1,0 +1,24 @@
+# Smoke run (--quick) — sandbox fig3-repro-smoke (hfsb2:GauravKarakoti:6b114cdacffacbec9ab430c4)
+# Hardware: cpu-basic. Date: 2026-12-03. Sandbox job page: https://huggingface.co/jobs/GauravKarakoti/6b114cdacffacbec9ab430c4
+# Command: cd /work && env -u HF_TOKEN -u HF_REPO python repro_fig3.py --quick
+# (env -u strips the variable NAMES; no credential values were ever set or
+# printed in this environment).
+# Config: d in {1,5}, 3 seeds, fixed-run cap 1e6. Purpose: verify the numba
+# kernel compiles and both Appendix E schedules converge before the full run.
+# Outcome: exit 0; all 8 blocks uncensored; results.json written (no push).
+# Captured stdout of the successful run, verbatim:
+---
+python 3.12.16 numpy 2.5.5
+numba 0.68.1
+double-well x* per coordinate = -1.035578714 (phi = -0.305428); local min near +0.9601496, global min at -1.035579
+BLOCK {"function": "soft_rastrigin_A1", "method": "annealed", "d": 1, "nseeds": 3, "stopping_times": [7, 5, 4], "censored": [false, false, false], "n_censored": 0, "median": 5.0, "q1": 4.5, "q3": 6.0, "schedule": {"eta0": 0.1, "eta_end": 0.064, "M": 15, "Np": 20, "extra_hold": 2000, "jstar": 13, "extra_term": 1000}, "max_updates_available": 3300, "seconds": 1.13}
+BLOCK {"function": "soft_rastrigin_A1", "method": "annealed", "d": 5, "nseeds": 3, "stopping_times": [13, 9, 67], "censored": [false, false, false], "n_censored": 0, "median": 13.0, "q1": 11.0, "q3": 40.0, "schedule": {"eta0": 0.1, "eta_end": 0.06274509803921569, "M": 15, "Np": 20, "extra_hold": 5000, "jstar": 13, "extra_term": 1000}, "max_updates_available": 6300, "seconds": 0.0}
+BLOCK {"function": "separable_double_well", "method": "annealed", "d": 1, "nseeds": 3, "stopping_times": [94, 218, 171], "censored": [false, false, false], "n_censored": 0, "median": 171.0, "q1": 132.5, "q3": 194.5, "schedule": {"eta0": 0.18, "eta_end": 0.145, "M": 15, "Np": 100000, "extra_hold": 50000, "jstar": 12, "extra_term": 2000000}, "max_updates_available": 3550000, "seconds": 0.0}
+BLOCK {"function": "separable_double_well", "method": "annealed", "d": 5, "nseeds": 3, "stopping_times": [13129, 12628, 6158], "censored": [false, false, false], "n_censored": 0, "median": 12628.0, "q1": 9393.0, "q3": 12878.5, "schedule": {"eta0": 0.15946772748595195, "eta_end": 0.1318181818181818, "M": 15, "Np": 100000, "extra_hold": 50000, "jstar": 4, "extra_term": 2000000}, "max_updates_available": 3550000, "seconds": 0.01}
+BLOCK {"function": "soft_rastrigin_A1", "method": "fixed", "d": 1, "nseeds": 3, "stopping_times": [1724, 1088, 61], "censored": [false, false, false], "n_censored": 0, "median": 1088.0, "q1": 574.5, "q3": 1406.0, "schedule": {"eta": 0.064, "cap": 1000000, "paper_cap": 1000000000}, "max_updates_available": 1000000, "seconds": 0.0}
+BLOCK {"function": "soft_rastrigin_A1", "method": "fixed", "d": 5, "nseeds": 3, "stopping_times": [4025, 2597, 3200], "censored": [false, false, false], "n_censored": 0, "median": 3200.0, "q1": 2898.5, "q3": 3612.5, "schedule": {"eta": 0.06274509803921569, "cap": 1000000, "paper_cap": 1000000000}, "max_updates_available": 1000000, "seconds": 0.0}
+BLOCK {"function": "separable_double_well", "method": "fixed", "d": 1, "nseeds": 3, "stopping_times": [1726, 7571, 60224], "censored": [false, false, false], "n_censored": 0, "median": 7571.0, "q1": 4648.5, "q3": 33897.5, "schedule": {"eta": 0.145, "cap": 1000000, "paper_cap": 1000000000}, "max_updates_available": 1000000, "seconds": 0.0}
+BLOCK {"function": "separable_double_well", "method": "fixed", "d": 5, "nseeds": 3, "stopping_times": [507920, 256256, 276089], "censored": [false, false, false], "n_censored": 0, "median": 276089.0, "q1": 266172.5, "q3": 392004.5, "schedule": {"eta": 0.1318181818181818, "cap": 1000000, "paper_cap": 1000000000}, "max_updates_available": 1000000, "seconds": 0.25}
+FITS {}
+PAPER {"soft_rastrigin_A1": {"fixed": {"fit": "e^{0.23d}", "d35": 3000000.0}, "annealed": {"fit": "d^{1.6}", "d35": 1500.0}}, "separable_double_well": {"fixed": {"fit": "e^{0.34d}"}, "annealed": {"fit": "d^{2.4}"}}}
+WROTE results.json
