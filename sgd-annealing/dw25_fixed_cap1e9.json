@@ -1,0 +1,116 @@
+{
+ "source": "arXiv:2611.12769 Figure 3 reproduction follow-up",
+ "note": "fixed-step separable double-well d=25 re-run at the paper's 1e9 cap; the main run (results.json) censored all 10 seeds at its 1e8 wall-clock cap",
+ "block": {
+  "function": "separable_double_well",
+  "method": "fixed",
+  "d": 25,
+  "nseeds": 10,
+  "cap": 1000000000,
+  "stopping_times": [
+   250303726,
+   272298303,
+   683922913,
+   304971292,
+   229355226,
+   209946743,
+   334529247,
+   245371192,
+   258910589,
+   522763786
+  ],
+  "censored": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "n_censored": 0,
+  "median": 265604446.0,
+  "q1": 246604325.5,
+  "q3": 327139758.25,
+  "seconds": 788.4
+ },
+ "seed_records": [
+  {
+   "seed": 1000,
+   "stopping_time": 250303726,
+   "censored": false,
+   "seconds": 371.0
+  },
+  {
+   "seed": 1001,
+   "stopping_time": 272298303,
+   "censored": false,
+   "seconds": 394.7
+  },
+  {
+   "seed": 1002,
+   "stopping_time": 683922913,
+   "censored": false,
+   "seconds": 788.2
+  },
+  {
+   "seed": 1003,
+   "stopping_time": 304971292,
+   "censored": false,
+   "seconds": 434.1
+  },
+  {
+   "seed": 1004,
+   "stopping_time": 229355226,
+   "censored": false,
+   "seconds": 347.0
+  },
+  {
+   "seed": 1005,
+   "stopping_time": 209946743,
+   "censored": false,
+   "seconds": 323.9
+  },
+  {
+   "seed": 1006,
+   "stopping_time": 334529247,
+   "censored": false,
+   "seconds": 457.2
+  },
+  {
+   "seed": 1007,
+   "stopping_time": 245371192,
+   "censored": false,
+   "seconds": 366.7
+  },
+  {
+   "seed": 1008,
+   "stopping_time": 258910589,
+   "censored": false,
+   "seconds": 378.4
+  },
+  {
+   "seed": 1009,
+   "stopping_time": 522763786,
+   "censored": false,
+   "seconds": 634.1
+  }
+ ],
+ "updated_fit": {
+  "type": "exp",
+  "a": 10.06680638306759,
+  "b_per_d": 0.4017675082143617,
+  "points_used": [
+   1,
+   5,
+   10,
+   15,
+   20,
+   25
+  ],
+  "predict_d35": 30126444281.73763
+ }
+}
