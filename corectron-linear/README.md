@@ -1,0 +1,78 @@
+---
+tags:
+  - ml-intern
+  - paper-reproduction
+  - corectron
+  - contextual-recommendation
+---
+
+# Reproduction: Figure 1 (left, Linear) of arXiv:2603.20826v2
+
+Independent re-implementation and rerun of the Linear-contextual experiment from
+**"Simple Projection-Free Algorithm for Contextual Recommendation with Logarithmic Regret and
+Robustness"** (Sakaue, NeurIPS 2026), Appendix H.1.1 + Algorithm 1.
+
+**Paper:** https://arxiv.org/abs/2603.20826
+
+## Verdict: **VERIFIED** ✅
+
+The claim — CoRectron-L's best final cumulative regret (6.351) is less than half of the best ONS
+(15.34) and best OGD (15.40), 10 seeds, 7-point coefficient sweep — reproduces almost exactly.
+The falsification criteria (ratio > ~0.6, or overlapping 95% CIs with ONS) are not met.
+
+| Method | best c | Paper (Fig. 1) | This repro (mean ± 95% CI) |
+|---|---|---|---|
+| CoRectron-L | 10⁻³ | 6.351 | **6.333 ± 0.305** |
+| ONS | 10⁻¹ | 15.34 | **15.344 ± 0.191** |
+| OGD | 1 | 15.40 | **15.413 ± 0.207** |
+
+- CoRectron/ONS ratio = **0.413** (falsification threshold ~0.6); CoRectron/OGD ratio = **0.411**.
+- CIs: CoRectron [6.03, 6.64] vs ONS [15.15, 15.54] — no overlap.
+- Best coefficients match the paper exactly (10⁻³ / 10⁻¹ / 1).
+- Qualitative features match: ONS blows up to 391.7 at c=10⁻³ (paper: 392), OGD to 885.2 (paper: 881);
+  ONS at its best ε performs **0 non-trivial Mahalanobis projections** (paper reports the same,
+  cf. Remark 1, p. 21); all methods converge to ~15.4 at large c.
+
+## Setup (paper App. H.1.1, Eqs. 71–79, hyperparameters p. 21)
+
+- Contextual m-out-of-n: n = p = 10, m = 5 (252 actions of 10-choose-5, scaled by 1/√10, diameter B = 1).
+- T = 10,000 rounds; contexts z_t ~ N(0, I₁₀) clipped to the unit ball; utility u_t = U* z_t with
+  U* ~ N(0, I₁₀ₓ₁₀), ‖U*‖_F = 1, drawn once per seed.
+- Optimal-action feedback (top-5 of u_t), no reward noise; regret R_T = Σₜ ⟨u_t, x_t − x̂_t⟩.
+- 10 seeds (0–9); within a seed all (method, coefficient) pairs replay the identical round sequence.
+- Coefficient grid c ∈ {10⁻³, 10⁻², 10⁻¹, 1, 10, 10², 10³}:
+  CoRectron-L λ = 100c; ONS ε = 100c (η_sur = 1/10, step γ⁻¹ = 2); OGD step = 0.02/c.
+  210 runs total; 95% CIs are Student-t, df = 9.
+
+## Deviations from the paper (all judged immaterial)
+
+1. **Tie-breaking** when scores are all tied (only reachable at round 1, where w = 0): implemented
+   as "lowest indices win" via a stable argsort. The paper does not specify it; it can affect at
+   most one round in 10,000.
+2. **Seed → RNG mapping** unspecified in the paper; seeds 0–9 with `np.random.default_rng`, U* drawn
+   first, then contexts sequentially.
+3. **ONS projection solver**: exact eigendecomposition + bisection on the KKT multiplier (unit-tested:
+   ‖w‖ error ≤ 4.4e-16, KKT residual ≤ 1.5e-10), rather than the author repo's FastProj.
+4. **Hardware**: 2 vCPU (cpu-basic) vs. the paper's MacBook Air M4; regret results are exact
+   arithmetic on shared RNG streams and do not depend on hardware.
+5. Author code (`ssakaue/projection-free-cr-public`) was used **only** to cross-check three
+   implementation ambiguities (ONS updates A before the Newton step, γ⁻¹ = 2 with η_sur = 1/10, OGD
+   constant step in the linear setting); all experiment code here was written from the paper.
+
+## Files
+
+- `reproduce_fig1_linear.py` — the full independent implementation (environment + 3 learners + sweep driver).
+- `sweep_results.csv` — mean final regret, 95% CI, std, seeds, projection events, seconds per (method, c).
+- `summary.json` — same, plus per-seed regrets and the verdict block.
+- `full_run.log` — console log of the 210-run sweep (207 s wall clock on 2 cores).
+
+## Reproduce
+
+```bash
+pip install numpy scipy
+python reproduce_fig1_linear.py --out results --workers 2
+```
+
+Runtime: ~3.5 min on 2 vCPU (dominated by ONS at small c, which projects nearly every round).
+
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 2em"><a href="https://hf.co/chat?mode=ml-intern"><img src="https://hf.co/datasets/huggingface/badges/resolve/main/built-with-ml-intern-lg.svg" alt="Built with ML Intern" style="margin:0"></a><a href="https://hf.co/chat?mode=ml-intern&prompt=Rerun%20the%20Figure%201%20linear%20reproduction%20with%20different%20seeds%20and%20compare%20with%20the%20paper" style="display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border:1.5px solid #eee;border-radius:16px;background:#f9fbfc;color:#c2410c;font-weight:600;font-size:14px;text-decoration:none">Rerun with new seeds ›</a></div>

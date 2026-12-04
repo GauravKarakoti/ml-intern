@@ -1,0 +1,11 @@
+[setup] T=10000 n=10 m=5 p=10 d=100 seeds=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9] coeffs=[0.001, 0.01, 0.1, 1.0, 10.0, 100.0, 1000.0] methods=['corectron', 'ons', 'ogd']
+[setup] lambda_bar=100.0 eps_bar=100.0 eta_ogd_bar=0.020000 eta_sur=0.1 ons_step=2.0
+[data] generated 10 seeds x 10000 rounds
+[runs] 210 total
+[runs] finished in 207.2s
+[best] corectron: c=0.001 -> mean final regret 6.333 (95% CI +/- 0.305)
+[best] ons: c=0.1 -> mean final regret 15.344 (95% CI +/- 0.191)
+[best] ogd: c=1 -> mean final regret 15.413 (95% CI +/- 0.207)
+[verdict] CoRectron/ONS ratio = 0.413 (falsified if > ~0.6 or CIs overlap: overlap=False)
+[verdict] CoRectron/OGD ratio = 0.411
+[write] /sbx/home/work/results_full/summary.json
