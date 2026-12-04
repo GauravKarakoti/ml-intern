@@ -15,11 +15,6 @@ import pandas as pd
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
-import spaces
-
-@spaces.GPU
-def _gpu_stub():
-    return None
 
 DATA_REPO = "GauravKarakoti/corectron-fig1-linear-repro"
 HERE = Path(__file__).parent
