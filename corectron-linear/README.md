@@ -59,18 +59,40 @@ The falsification criteria (ratio > ~0.6, or overlapping 95% CIs with ONS) are n
    implementation ambiguities (ONS updates A before the Newton step, γ⁻¹ = 2 with η_sur = 1/10, OGD
    constant step in the linear setting); all experiment code here was written from the paper.
 
+## Ablation: ONS update ordering (robustness note)
+
+One detail of the ONS baseline was cross-checked from the author repo: A is augmented with
+(g̃ g̃ᵀ) **before** the Newton step, matching paper Eq. 79, which uses A_t for both the Newton step
+and the projection metric. To test whether that borrowed detail matters, the sweep was rerun with
+the augmentation applied **after** the step (`ons_late`: Newton step and Mahalanobis projection both
+use A_{t−1}), same environment, seeds and grid (140 runs, `ablation_run.log`):
+
+| ONS ordering | best c | best mean final regret ± 95% CI |
+|---|---|---|
+| A updated before step (paper Eq. 79) | 10⁻¹ | 15.344 ± 0.191 |
+| A updated after step (`ons_late`) | 10⁻¹ | 15.322 ± 0.178 |
+
+The difference (0.02) is far inside the CIs; the best coefficient is unchanged, and the
+CoRectron/ONS ratio moves 0.413 → 0.413. Both orderings blow up similarly at small c
+(391.7 vs 396.3 at c = 10⁻³). **Conclusion: the update-ordering detail is immaterial — the
+Figure 1 comparison is robust to it.** Regression check: the refactored paper-ordering path
+reproduces the original per-seed regrets bit-for-bit.
+
 ## Files
 
 - `reproduce_fig1_linear.py` — the full independent implementation (environment + 3 learners + sweep driver).
 - `sweep_results.csv` — mean final regret, 95% CI, std, seeds, projection events, seconds per (method, c).
 - `summary.json` — same, plus per-seed regrets and the verdict block.
 - `full_run.log` — console log of the 210-run sweep (207 s wall clock on 2 cores).
+- `ablation_results.csv` / `ablation_run.log` — ONS update-ordering ablation (`ons_late` variant).
 
 ## Reproduce
 
 ```bash
 pip install numpy scipy
 python reproduce_fig1_linear.py --out results --workers 2
+# ONS update-order ablation only:
+python reproduce_fig1_linear.py --out results_abl --workers 2 --methods ons,ons_late
 ```
 
 Runtime: ~3.5 min on 2 vCPU (dominated by ONS at small c, which projects nearly every round).

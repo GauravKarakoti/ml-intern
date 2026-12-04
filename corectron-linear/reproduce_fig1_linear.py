@@ -153,9 +153,15 @@ def ons_project(A: np.ndarray, y: np.ndarray, radius: float) -> np.ndarray:
     return w
 
 
-def run_ons(data: dict, eps: float, T: int):
+def run_ons(data: dict, eps: float, T: int, update_before: bool = True):
     """App. H.1 Eqs. 78-79. A_t = eps*I + sum (eta_sur g)(eta_sur g)^T;
-    y_{t+1} = w_t - ons_step * A_t^{-1} (eta_sur g); project Mahalanobis -> ball."""
+    y_{t+1} = w_t - ons_step * A_t^{-1} (eta_sur g); project Mahalanobis -> ball.
+
+    update_before=True (paper Eq. 79 and author repo): A is augmented with
+    grad grad^T BEFORE the Newton step, and the projection metric is A_t.
+    update_before=False (ablation "ons_late"): the Newton step and the
+    Mahalanobis projection both use A_{t-1}; the augmentation happens after.
+    """
     A = eps * np.eye(DIM)
     w = np.zeros(DIM)
     contexts, user_actions = data["contexts"], data["user_actions"]
@@ -174,7 +180,8 @@ def run_ons(data: dict, eps: float, T: int):
         grad = ETA_SUR * g
         if not np.any(grad):
             continue
-        A += np.outer(grad, grad)
+        if update_before:
+            A += np.outer(grad, grad)
         newton = np.linalg.solve(A, grad)
         y = w - ONS_STEP * newton
         if np.linalg.norm(y) > RADIUS:
@@ -182,6 +189,8 @@ def run_ons(data: dict, eps: float, T: int):
             n_proj += 1
         else:
             w = y
+        if not update_before:
+            A += np.outer(grad, grad)
     return regret, trace, n_proj
 
 
@@ -215,6 +224,8 @@ def run_job(task: dict):
         n_proj = 0
     elif method == "ons":
         regret, trace, n_proj = run_ons(data, coeff * EPS_BAR, HORIZON)
+    elif method == "ons_late":
+        regret, trace, n_proj = run_ons(data, coeff * EPS_BAR, HORIZON, update_before=False)
     elif method == "ogd":
         regret, trace = run_ogd(data, ETA_OGD_BAR / coeff, HORIZON)
         n_proj = 0
@@ -306,21 +317,23 @@ def main():
         print(f"[best] {m}: c={bc:g} -> mean final regret {cands[bc]:.3f} "
               f"(95% CI +/- {summary[f'{m}|c={bc:g}']['ci95']:.3f})", flush=True)
 
-    # Verdict against the claim
-    cr = best["corectron"]["best_mean"]
-    ons = best.get("ons", {}).get("best_mean")
-    ogd = best.get("ogd", {}).get("best_mean")
+    # Verdict against the claim (only when all three Linear methods are present)
     verdict = {}
-    if ons:
-        ratio_ons = cr / ons
+    if "corectron" in best and "ons" in best:
+        cr, ons = best["corectron"]["best_mean"], best["ons"]["best_mean"]
         overlap_ons = (cr + best["corectron"]["ci95"] >= ons - summary[f"ons|c={best['ons']['best_coeff']:g}"]["ci95"])
-        verdict["ratio_vs_ons"] = ratio_ons
+        verdict["ratio_vs_ons"] = cr / ons
         verdict["ci_overlap_with_ons"] = bool(overlap_ons)
-        print(f"[verdict] CoRectron/ONS ratio = {ratio_ons:.3f} "
+        print(f"[verdict] CoRectron/ONS ratio = {cr / ons:.3f} "
               f"(falsified if > ~0.6 or CIs overlap: overlap={overlap_ons})", flush=True)
-    if ogd:
-        verdict["ratio_vs_ogd"] = cr / ogd
-        print(f"[verdict] CoRectron/OGD ratio = {cr / ogd:.3f}", flush=True)
+    if "corectron" in best and "ogd" in best:
+        verdict["ratio_vs_ogd"] = best["corectron"]["best_mean"] / best["ogd"]["best_mean"]
+        print(f"[verdict] CoRectron/OGD ratio = {verdict['ratio_vs_ogd']:.3f}", flush=True)
+    # Cross-variant comparison when both ONS orderings are present
+    if "ons" in best and "ons_late" in best:
+        print(f"[ablation] ONS paper-order best = {best['ons']['best_mean']:.3f} "
+              f"(c={best['ons']['best_coeff']:g}); ONS late-update best = "
+              f"{best['ons_late']['best_mean']:.3f} (c={best['ons_late']['best_coeff']:g})", flush=True)
 
     with open(os.path.join(args.out, "summary.json"), "w") as f:
         json.dump({"paper_values": {"corectron": 6.351, "ons": 15.34, "ogd": 15.40},
