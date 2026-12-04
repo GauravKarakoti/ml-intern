@@ -1,7 +1,7 @@
 ---
 title: SGD Learning-Rate Annealing Reproduction
 emoji: 📉
-colorFrom: orange
+colorFrom: gray
 colorTo: blue
 sdk: gradio
 app_file: app.py
