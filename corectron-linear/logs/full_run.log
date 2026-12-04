@@ -8,4 +8,4 @@
 [best] ogd: c=1 -> mean final regret 15.413 (95% CI +/- 0.207)
 [verdict] CoRectron/ONS ratio = 0.413 (falsified if > ~0.6 or CIs overlap: overlap=False)
 [verdict] CoRectron/OGD ratio = 0.411
-[write] /sbx/home/work/results_full/summary.json
+[write] ./results/summary.json

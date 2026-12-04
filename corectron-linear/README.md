@@ -83,8 +83,11 @@ reproduces the original per-seed regrets bit-for-bit.
 - `reproduce_fig1_linear.py` — the full independent implementation (environment + 3 learners + sweep driver).
 - `sweep_results.csv` — mean final regret, 95% CI, std, seeds, projection events, seconds per (method, c).
 - `summary.json` — same, plus per-seed regrets and the verdict block.
-- `full_run.log` — console log of the 210-run sweep (207 s wall clock on 2 cores).
-- `ablation_results.csv` / `ablation_run.log` — ONS update-ordering ablation (`ons_late` variant).
+- `logs/full_run.log` — console log of the 210-run sweep (207 s wall clock on 2 cores).
+- `logs/ablation_run.log` — console log of the 140-run ONS update-ordering ablation
+  (`ons_late` variant), alongside `ablation_results.csv`.
+- Logs are scrubbed of local execution paths (sandbox working directories replaced with
+  relative paths); all numbers are unmodified.
 
 ## Reproduce
 

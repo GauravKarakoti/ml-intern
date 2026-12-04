@@ -6,4 +6,4 @@
 [best] ons: c=0.1 -> mean final regret 15.344 (95% CI +/- 0.191)
 [best] ons_late: c=0.1 -> mean final regret 15.322 (95% CI +/- 0.178)
 [ablation] ONS paper-order best = 15.344 (c=0.1); ONS late-update best = 15.322 (c=0.1)
-[write] /sbx/home/work/results_abl/summary.json
+[write] ./results_abl/summary.json
