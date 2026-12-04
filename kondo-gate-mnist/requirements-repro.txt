@@ -1,0 +1,21 @@
+# Exact dependency pins for reproducing this experiment, copied from the
+# versions line printed by the training job
+# (ml-intern-kondo-mnist-fig1-full, job 6b107c7a219d723235d4d230, 2026-12-04):
+#   versions: torch=2.15.0+cu132 datasets=5.2.0 numpy=2.5.5 cuda=13.2
+#
+# The job ran via `uv run --with <dep>` on a10g-small (CUDA 13.2), so torch
+# carried the +cu132 build; on plain PyPI use torch==2.15.0 and a CUDA 13.x
+# build for GPU parity.
+#
+# The training job's uv output does not print resolved versions for the
+# remaining dependencies; they were resolved to latest releases at run time
+# (2026-12-04) and are therefore listed unpinned on purpose — re-pinning them
+# from memory would be a guess, not a record.
+
+torch==2.15.0
+datasets==5.2.0
+numpy==2.5.5
+
+trackio
+huggingface_hub
+matplotlib  # analysis script only

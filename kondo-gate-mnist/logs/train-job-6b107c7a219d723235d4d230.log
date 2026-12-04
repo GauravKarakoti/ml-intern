@@ -1,0 +1,44 @@
+# Job log (scrubbed): ml-intern-kondo-mnist-fig1-full
+# Job: 6b107c7a219d723235d4d230  https://huggingface.co/jobs/GauravKarakoti/6b107c7a219d723235d4d230
+# Flavor: a10g-small · started 2026-12-04 20:15:54Z · finished 20:20:26Z (4m30s)
+# Scrubbing applied: ANSI escape codes removed; redundant download/progress-bar
+# update lines removed (one summary line kept); nothing else altered.
+# Secret check: no token material present in the log.
+# Raw source: job log archive (viewer shows only the last 20 lines).
+
+Downloading torch (514.2MiB) [+ ~50 further per-package download lines removed: nvidia-* cu13 wheels, triton, datasets deps pyarrow/pandas, trackio, hf-xet, numpy, pillow, sympy, networkx, cuda-bindings, uvloop, brotli]
+ Downloaded [all packages]
+Installed 62 packages in 663ms
+device=cuda steps=10000
+versions: torch=2.15.0+cu132 datasets=5.2.0 numpy=2.5.5 cuda=13.2
+
+README.md fetched (6.97k) [MNIST parquet downloads removed: mnist/train-00000-of-00001.parquet 15.6MB @ 1.54MB/s, mnist/test-00000-of-00001.parquet 2.60MB @ 259kB/s]
+Generating train split: 60000/60000 [00:00, 442236.54 examples/s]
+Generating test split: 10000/10000 [00:00, 394012.64 examples/s]
+mnist loaded torch.Size([60000, 784]) torch.Size([10000, 784])
+* Trackio project initialized: kondo-gate-mnist-repro
+* Trackio metrics will be synced to Hugging Face Bucket: Neurips-2026-MLIntern-Repro/kondo-gate-mnist-repro-trackio-bucket
+* Creating new space: Neurips-2026-MLIntern-Repro/kondo-gate-mnist-repro-trackio
+* Attached bucket Neurips-2026-MLIntern-Repro/kondo-gate-mnist-repro-trackio-bucket at '/data'
+* Created new run: [run-id scrubbed]
+=== run main_lr0.001_PG S=30 steps=10000 ===
+{"config": "main", "lr": 0.001, "method": "PG", "seeds": 30, "steps": 10000, "wall_s": 22.3, "final_fwd": 1000000, "final_bwd": 1000000, "final_test_err_mean": 0.03930335839589437, "final_test_err_se": 0.003296345427718907, "final_test_expected_err_mean": 0.040465086698532104, "final_train_err_cum": 0.09259300000000004}
+=== run main_lr0.001_DG S=30 steps=10000 ===
+{"config": "main", "lr": 0.001, "method": "DG", "seeds": 30, "steps": 10000, "wall_s": 22.3, "final_fwd": 1000000, "final_bwd": 1000000, "final_test_err_mean": 0.02660335898399353, "final_test_err_se": 0.00030049950070935736, "final_test_expected_err_mean": 0.02923892339070638, "final_train_err_cum": 0.04709960000000002}
+=== run main_lr0.001_DGK S=30 steps=10000 ===
+{"config": "main", "lr": 0.001, "method": "DGK", "seeds": 30, "steps": 10000, "wall_s": 23.0, "final_fwd": 1000000, "final_bwd": 30000, "final_test_err_mean": 0.030273362000783285, "final_test_err_se": 0.0005137420241820087, "final_test_expected_err_mean": 0.032746819655100505, "final_train_err_cum": 0.08434223333333335}
+=== run lrchk_lr0.0003_PG S=10 steps=10000 ===
+{"config": "lrchk", "lr": 0.0003, "method": "PG", "seeds": 10, "steps": 10000, "wall_s": 19.0, "final_fwd": 1000000, "final_bwd": 1000000, "final_test_err_mean": 0.0645700216293335, "final_test_err_se": 0.013838303460145055, "final_test_expected_err_mean": 0.0689355492591858, "final_train_err_cum": 0.12347779999999997}
+=== run lrchk_lr0.0003_DG S=10 steps=10000 ===
+{"config": "lrchk", "lr": 0.0003, "method": "DG", "seeds": 10, "steps": 10000, "wall_s": 19.4, "final_fwd": 1000000, "final_bwd": 1000000, "final_test_err_mean": 0.0338800311088562, "final_test_err_se": 0.00023782393092387354, "final_test_expected_err_mean": 0.04339324235916138, "final_train_err_cum": 0.0840341}
+=== run lrchk_lr0.0003_DGK S=10 steps=10000 ===
+{"config": "lrchk", "lr": 0.0003, "method": "DGK", "seeds": 10, "steps": 10000, "wall_s": 20.2, "final_fwd": 1000000, "final_bwd": 30000, "final_test_err_mean": 0.03496002554893494, "final_test_err_se": 0.0005589636709286215, "final_test_expected_err_mean": 0.055536162853240964, "final_train_err_cum": 0.1716322}
+=== run lrchk_lr0.003_PG S=10 steps=10000 ===
+{"config": "lrchk", "lr": 0.003, "method": "PG", "seeds": 10, "steps": 10000, "wall_s": 19.0, "final_fwd": 1000000, "final_bwd": 1000000, "final_test_err_mean": 0.05209001898765564, "final_test_err_se": 0.00276956479594091, "final_test_expected_err_mean": 0.05223210453987122, "final_train_err_cum": 0.10121950000000002}
+=== run lrchk_lr0.003_DG S=10 steps=10000 ===
+{"config": "lrchk", "lr": 0.003, "method": "DG", "seeds": 10, "steps": 10000, "wall_s": 19.4, "final_fwd": 1000000, "final_bwd": 1000000, "final_test_err_mean": 0.03240002393722534, "final_test_err_se": 0.0005329188141002295, "final_test_expected_err_mean": 0.032702648639678956, "final_train_err_cum": 0.04178400000000004}
+=== run lrchk_lr0.003_DGK S=10 steps=10000 ===
+{"config": "lrchk", "lr": 0.003, "method": "DGK", "seeds": 10, "steps": 10000, "wall_s": 20.7, "final_fwd": 1000000, "final_bwd": 30000, "final_test_err_mean": 0.05063002109527588, "final_test_err_se": 0.002103046283461196, "final_test_expected_err_mean": 0.05062808394432068, "final_train_err_cum": 0.07719869999999995}
+total wall 190s
+* Some logs could not be sent to the Space directly: they were uploaded to the Hugging Face Bucket 'Neurips-2026-MLIntern-Repro/kondo-gate-mnist-repro-trackio-bucket' instead and will appear on the dashboard once the Space is running.
+uploaded results to Neurips-2026-MLIntern-Repro/kondo-gate-mnist-repro

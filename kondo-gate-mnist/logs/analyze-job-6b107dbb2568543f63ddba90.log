@@ -1,0 +1,82 @@
+# Job log (scrubbed): ml-intern-kondo-analysis
+# Job: 6b107dbb2568543f63ddba90  https://huggingface.co/jobs/GauravKarakoti/6b107dbb2568543f63ddba90
+# Flavor: cpu-basic · started 2026-12-04 20:21:15Z · finished 20:22:22Z (1m04s)
+# Scrubbing applied: ANSI escape codes removed; redundant download/progress-bar
+# update lines removed (one summary line kept); nothing else altered.
+# Secret check: no token material present in the log.
+
+Downloading matplotlib (9.4MiB) [+ per-package download lines removed: numpy, pillow, kiwisolver, fonttools, hf-xet]
+ Downloaded [all packages]
+Installed 25 packages in 43ms
+
+[curves.json 775k and results.json 7.11k downloaded from the dataset repo]
+{
+ "paper_values_read_off_fig1": {
+  "PG": 0.038,
+  "DGK": 0.024,
+  "DG": 0.018
+ },
+ "reproduction": {
+  "PG": {
+   "test_err": 0.0393,
+   "test_err_se": 0.0033,
+   "train_err_cum": 0.09259,
+   "final_fwd": 1000000,
+   "final_bwd": 1000000
+  },
+  "DG": {
+   "test_err": 0.0266,
+   "test_err_se": 0.0003,
+   "train_err_cum": 0.0471,
+   "final_fwd": 1000000,
+   "final_bwd": 1000000
+  },
+  "DGK": {
+   "test_err": 0.03027,
+   "test_err_se": 0.00051,
+   "train_err_cum": 0.08434,
+   "final_fwd": 1000000,
+   "final_bwd": 30000
+  }
+ },
+ "crossings": {
+  "DG": {
+   "PG_final": {
+    "err": 0.03784,
+    "fwd": 300000,
+    "bwd": 300000
+   },
+   "5pct": {
+    "err": 0.04987,
+    "fwd": 170000,
+    "bwd": 170000
+   }
+  },
+  "DGK": {
+   "PG_final": {
+    "err": 0.03888,
+    "fwd": 420000,
+    "bwd": 12600
+   },
+   "5pct": {
+    "err": 0.04989,
+    "fwd": 230000,
+    "bwd": 6900
+   }
+  }
+ },
+ "dgk_bwd_saving_vs_bwd_budget": {
+  "PG_total_bwd": 1000000,
+  "DG_total_bwd": 1000000,
+  "DGK_bwd_at_PG_final_err": 12600,
+  "DGK_bwd_at_DG_final_err": null
+ },
+ "dgk_minus_pg": {
+  "diff": -0.00903,
+  "diff_se": 0.00334,
+  "z": -2.71
+ },
+ "dgk_over_dg_ratio": 1.138
+}
+[figure1_repro.png 168kB uploaded 100%, validated]
+uploaded summary.json and figure1_repro.png
