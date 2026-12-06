@@ -1,0 +1,308 @@
+device=cpu variant=sg_same seed=0 policy_lr=0.001 sg_lr=0.0001
+
+   (repeated 1 times)
+Training (sg_same):   0%|          | 0/1000 [00:00<?, ?it/s]
+
+Gradient evaluation:   0%|          | 0/256 [00:00<?, ?it/s]
+
+Gradient evaluation:   8%|▊         | 20/256 [00:01<00:11, 19.77it/s]
+
+   (repeated 11 times)
+                                                                      
+
+Training (sg_same):   0%|          | 0/1000 [00:14<?, ?it/s, entropy=2.301, loss=0.8015, reward=0.359]
+
+Training (sg_same):   0%|          | 1/1000 [00:14<4:08:49, 14.94s/it, entropy=2.301, loss=0.8015, reward=0.359]
+
+Training (sg_same):   0%|          | 1/1000 [00:15<4:08:49, 14.94s/it, entropy=2.301, loss=0.7649, reward=0.344]
+
+Training (sg_same):   0%|          | 1/1000 [00:15<4:08:49, 14.94s/it, entropy=2.300, loss=0.9382, reward=0.422]
+
+Training (sg_same):   0%|          | 1/1000 [00:15<4:08:49, 14.94s/it, entropy=2.299, loss=0.8857, reward=0.391]
+
+Training (sg_same):   0%|          | 1/1000 [00:16<4:08:49, 14.94s/it, entropy=2.299, loss=1.1051, reward=0.484]
+
+Training (sg_same):   0%|          | 5/1000 [00:16<40:47,  2.46s/it, entropy=2.299, loss=1.1051, reward=0.484]  
+
+Training (sg_same):   0%|          | 5/1000 [00:16<40:47,  2.46s/it, entropy=2.299, loss=1.0465, reward=0.469]
+
+Training (sg_same):   0%|          | 5/1000 [00:16<40:47,  2.46s/it, entropy=2.299, loss=0.9797, reward=0.438]
+
+Training (sg_same):   0%|          | 5/1000 [00:16<40:47,  2.46s/it, entropy=2.298, loss=0.9827, reward=0.438]
+
+Training (sg_same):   0%|          | 5/1000 [00:17<40:47,  2.46s/it, entropy=2.298, loss=0.8514, reward=0.375]
+
+Training (sg_same):   1%|          | 9/1000 [00:17<20:56,  1.27s/it, entropy=2.298, loss=0.8514, reward=0.375]
+
+Training (sg_same):   1%|          | 9/1000 [00:17<20:56,  1.27s/it, entropy=2.297, loss=0.9917, reward=0.438]
+
+Training (sg_same):   1%|          | 9/1000 [00:17<20:56,  1.27s/it, entropy=2.297, loss=0.9065, reward=0.406]
+
+Training (sg_same):   1%|          | 9/1000 [00:18<20:56,  1.27s/it, entropy=2.297, loss=0.8369, reward=0.375]
+
+Training (sg_same):   1%|          | 9/1000 [00:18<20:56,  1.27s/it, entropy=2.297, loss=0.9907, reward=0.438]
+
+Training (sg_same):   1%|▏         | 13/1000 [00:18<13:37,  1.21it/s, entropy=2.297, loss=0.9907, reward=0.438]
+
+Training (sg_same):   1%|▏         | 13/1000 [00:18<13:37,  1.21it/s, entropy=2.297, loss=0.9399, reward=0.422]
+
+Training (sg_same):   1%|▏         | 13/1000 [00:18<13:37,  1.21it/s, entropy=2.297, loss=0.6608, reward=0.297]
+
+Training (sg_same):   1%|▏         | 13/1000 [00:19<13:37,  1.21it/s, entropy=2.296, loss=0.9445, reward=0.422]
+
+Training (sg_same):   1%|▏         | 13/1000 [00:19<13:37,  1.21it/s, entropy=2.296, loss=1.0788, reward=0.484]
+
+Training (sg_same):   2%|▏         | 17/1000 [00:19<09:59,  1.64it/s, entropy=2.296, loss=1.0788, reward=0.484]
+
+Training (sg_same):   2%|▏         | 17/1000 [00:19<09:59,  1.64it/s, entropy=2.296, loss=0.9109, reward=0.406]
+
+Training (sg_same):   2%|▏         | 17/1000 [00:19<09:59,  1.64it/s, entropy=2.295, loss=0.6930, reward=0.312]
+
+Training (sg_same):   2%|▏         | 17/1000 [00:20<09:59,  1.64it/s, entropy=2.294, loss=1.0937, reward=0.484]
+
+Training (sg_same):   2%|▏         | 17/1000 [00:20<09:59,  1.64it/s, entropy=2.295, loss=0.9573, reward=0.422]
+
+Training (sg_same):   2%|▏         | 21/1000 [00:20<07:58,  2.05it/s, entropy=2.295, loss=0.9573, reward=0.422]
+
+Training (sg_same):   2%|▏         | 21/1000 [00:20<07:58,  2.05it/s, entropy=2.294, loss=0.7916, reward=0.359]
+
+Training (sg_same):   2%|▏         | 21/1000 [00:20<07:58,  2.05it/s, entropy=2.293, loss=0.9203, reward=0.406]
+
+Training (sg_same):   2%|▏         | 21/1000 [00:21<07:58,  2.05it/s, entropy=2.293, loss=0.7774, reward=0.344]
+
+Training (sg_same):   2%|▏         | 21/1000 [00:21<07:58,  2.05it/s, entropy=2.294, loss=1.2325, reward=0.547]
+
+Training (sg_same):   2%|▎         | 25/1000 [00:21<06:42,  2.42it/s, entropy=2.294, loss=1.2325, reward=0.547]
+
+Training (sg_same):   2%|▎         | 25/1000 [00:21<06:42,  2.42it/s, entropy=2.293, loss=1.2373, reward=0.547]
+
+Training (sg_same):   2%|▎         | 25/1000 [00:21<06:42,  2.42it/s, entropy=2.293, loss=0.8428, reward=0.375]
+
+Training (sg_same):   2%|▎         | 25/1000 [00:22<06:42,  2.42it/s, entropy=2.293, loss=1.0618, reward=0.469]
+
+Training (sg_same):   2%|▎         | 25/1000 [00:22<06:42,  2.42it/s, entropy=2.293, loss=0.8773, reward=0.391]
+
+Training (sg_same):   3%|▎         | 29/1000 [00:22<05:56,  2.72it/s, entropy=2.293, loss=0.8773, reward=0.391]
+
+Training (sg_same):   3%|▎         | 29/1000 [00:22<05:56,  2.72it/s, entropy=2.293, loss=0.9313, reward=0.422]
+
+Training (sg_same):   3%|▎         | 29/1000 [00:23<05:56,  2.72it/s, entropy=2.293, loss=1.2224, reward=0.547]
+
+Training (sg_same):   3%|▎         | 29/1000 [00:23<05:56,  2.72it/s, entropy=2.291, loss=0.8333, reward=0.375]
+
+Training (sg_same):   3%|▎         | 29/1000 [00:23<05:56,  2.72it/s, entropy=2.292, loss=1.0883, reward=0.484]
+
+Training (sg_same):   3%|▎         | 33/1000 [00:23<05:25,  2.97it/s, entropy=2.292, loss=1.0883, reward=0.484]
+
+Training (sg_same):   3%|▎         | 33/1000 [00:23<05:25,  2.97it/s, entropy=2.291, loss=1.0267, reward=0.469]
+
+Training (sg_same):   3%|▎         | 33/1000 [00:24<05:25,  2.97it/s, entropy=2.291, loss=0.9156, reward=0.406]
+
+Training (sg_same):   3%|▎         | 33/1000 [00:24<05:25,  2.97it/s, entropy=2.291, loss=0.9328, reward=0.422]
+
+Training (sg_same):   3%|▎         | 33/1000 [00:24<05:25,  2.97it/s, entropy=2.290, loss=1.3630, reward=0.609]
+
+Training (sg_same):   4%|▎         | 37/1000 [00:24<05:03,  3.17it/s, entropy=2.290, loss=1.3630, reward=0.609]
+
+Training (sg_same):   4%|▎         | 37/1000 [00:24<05:03,  3.17it/s, entropy=2.290, loss=0.9706, reward=0.438]
+
+Training (sg_same):   4%|▎         | 37/1000 [00:25<05:03,  3.17it/s, entropy=2.289, loss=0.8018, reward=0.359]
+
+Training (sg_same):   4%|▎         | 37/1000 [00:25<05:03,  3.17it/s, entropy=2.289, loss=0.7260, reward=0.328]
+
+Training (sg_same):   4%|▎         | 37/1000 [00:25<05:03,  3.17it/s, entropy=2.288, loss=1.0620, reward=0.469]
+
+Training (sg_same):   4%|▍         | 41/1000 [00:25<04:45,  3.35it/s, entropy=2.288, loss=1.0620, reward=0.469]
+
+Training (sg_same):   4%|▍         | 41/1000 [00:25<04:45,  3.35it/s, entropy=2.288, loss=1.1014, reward=0.484]
+
+Training (sg_same):   4%|▍         | 41/1000 [00:26<04:45,  3.35it/s, entropy=2.286, loss=0.9076, reward=0.406]
+
+Training (sg_same):   4%|▍         | 41/1000 [00:26<04:45,  3.35it/s, entropy=2.287, loss=1.0209, reward=0.453]
+
+Training (sg_same):   4%|▍         | 41/1000 [00:26<04:45,  3.35it/s, entropy=2.286, loss=0.9266, reward=0.422]
+
+Training (sg_same):   4%|▍         | 45/1000 [00:26<04:33,  3.49it/s, entropy=2.286, loss=0.9266, reward=0.422]
+
+Training (sg_same):   4%|▍         | 45/1000 [00:27<04:33,  3.49it/s, entropy=2.285, loss=1.0782, reward=0.484]
+
+Training (sg_same):   4%|▍         | 45/1000 [00:27<04:33,  3.49it/s, entropy=2.285, loss=1.1428, reward=0.500]
+
+Training (sg_same):   4%|▍         | 45/1000 [00:27<04:33,  3.49it/s, entropy=2.284, loss=0.7784, reward=0.359]
+
+Training (sg_same):   4%|▍         | 45/1000 [00:27<04:33,  3.49it/s, entropy=2.284, loss=1.1915, reward=0.531]
+
+Training (sg_same):   5%|▍         | 49/1000 [00:27<04:26,  3.58it/s, entropy=2.284, loss=1.1915, reward=0.531]
+
+Training (sg_same):   5%|▍         | 49/1000 [00:28<04:26,  3.58it/s, entropy=2.282, loss=0.8075, reward=0.359]
+
+Training (sg_same):   5%|▍         | 49/1000 [00:28<04:26,  3.58it/s, entropy=2.283, loss=1.1285, reward=0.500]
+
+Training (sg_same):   5%|▍         | 49/1000 [00:28<04:26,  3.58it/s, entropy=2.281, loss=0.9075, reward=0.406]
+
+Training (sg_same):   5%|▍         | 49/1000 [00:28<04:26,  3.58it/s, entropy=2.282, loss=0.8004, reward=0.359]
+
+Training (sg_same):   5%|▌         | 53/1000 [00:28<04:21,  3.62it/s, entropy=2.282, loss=0.8004, reward=0.359]
+
+Training (sg_same):   5%|▌         | 53/1000 [00:29<04:21,  3.62it/s, entropy=2.283, loss=0.8000, reward=0.359]
+
+Training (sg_same):   5%|▌         | 53/1000 [00:29<04:21,  3.62it/s, entropy=2.280, loss=1.0433, reward=0.469]
+
+Training (sg_same):   5%|▌         | 53/1000 [00:29<04:21,  3.62it/s, entropy=2.280, loss=0.9475, reward=0.422]
+
+Training (sg_same):   5%|▌         | 53/1000 [00:29<04:21,  3.62it/s, entropy=2.279, loss=0.8890, reward=0.406]
+
+Training (sg_same):   6%|▌         | 57/1000 [00:29<04:18,  3.64it/s, entropy=2.279, loss=0.8890, reward=0.406]
+
+Training (sg_same):   6%|▌         | 57/1000 [00:30<04:18,  3.64it/s, entropy=2.279, loss=1.1499, reward=0.516]
+
+Training (sg_same):   6%|▌         | 57/1000 [00:30<04:18,  3.64it/s, entropy=2.278, loss=0.9894, reward=0.438]
+
+Training (sg_same):   6%|▌         | 57/1000 [00:30<04:18,  3.64it/s, entropy=2.277, loss=0.8340, reward=0.375]
+
+Training (sg_same):   6%|▌         | 57/1000 [00:31<04:18,  3.64it/s, entropy=2.277, loss=0.8585, reward=0.391]
+
+Training (sg_same):   6%|▌         | 61/1000 [00:31<04:16,  3.66it/s, entropy=2.277, loss=0.8585, reward=0.391]
+
+Training (sg_same):   6%|▌         | 61/1000 [00:31<04:16,  3.66it/s, entropy=2.276, loss=1.1646, reward=0.516]
+
+Training (sg_same):   6%|▌         | 61/1000 [00:31<04:16,  3.66it/s, entropy=2.276, loss=0.9880, reward=0.453]
+
+Training (sg_same):   6%|▌         | 61/1000 [00:31<04:16,  3.66it/s, entropy=2.274, loss=0.7554, reward=0.344]
+
+Training (sg_same):   6%|▌         | 61/1000 [00:32<04:16,  3.66it/s, entropy=2.275, loss=0.8529, reward=0.391]
+
+Training (sg_same):   6%|▋         | 65/1000 [00:32<04:13,  3.68it/s, entropy=2.275, loss=0.8529, reward=0.391]
+
+Training (sg_same):   6%|▋         | 65/1000 [00:32<04:13,  3.68it/s, entropy=2.276, loss=1.0631, reward=0.469]
+
+Training (sg_same):   6%|▋         | 65/1000 [00:32<04:13,  3.68it/s, entropy=2.275, loss=1.1208, reward=0.500]
+
+Training (sg_same):   6%|▋         | 65/1000 [00:32<04:13,  3.68it/s, entropy=2.274, loss=1.0130, reward=0.469]
+
+Training (sg_same):   6%|▋         | 65/1000 [00:33<04:13,  3.68it/s, entropy=2.272, loss=0.9037, reward=0.406]
+
+Training (sg_same):   7%|▋         | 69/1000 [00:33<04:07,  3.76it/s, entropy=2.272, loss=0.9037, reward=0.406]
+
+Training (sg_same):   7%|▋         | 69/1000 [00:33<04:07,  3.76it/s, entropy=2.272, loss=0.9883, reward=0.453]
+
+Training (sg_same):   7%|▋         | 69/1000 [00:33<04:07,  3.76it/s, entropy=2.273, loss=0.9871, reward=0.453]
+
+Training (sg_same):   7%|▋         | 69/1000 [00:33<04:07,  3.76it/s, entropy=2.272, loss=0.9173, reward=0.406]
+
+Training (sg_same):   7%|▋         | 69/1000 [00:34<04:07,  3.76it/s, entropy=2.273, loss=0.9890, reward=0.422]
+
+Training (sg_same):   7%|▋         | 73/1000 [00:34<04:06,  3.76it/s, entropy=2.273, loss=0.9890, reward=0.422]
+
+Training (sg_same):   7%|▋         | 73/1000 [00:34<04:06,  3.76it/s, entropy=2.273, loss=1.0462, reward=0.469]
+
+Training (sg_same):   7%|▋         | 73/1000 [00:34<04:06,  3.76it/s, entropy=2.276, loss=1.1834, reward=0.531]
+
+Training (sg_same):   7%|▋         | 73/1000 [00:34<04:06,  3.76it/s, entropy=2.272, loss=0.9836, reward=0.453]
+
+Training (sg_same):   7%|▋         | 73/1000 [00:35<04:06,  3.76it/s, entropy=2.274, loss=0.8096, reward=0.375]
+
+Training (sg_same):   8%|▊         | 77/1000 [00:35<04:03,  3.80it/s, entropy=2.274, loss=0.8096, reward=0.375]
+
+Training (sg_same):   8%|▊         | 77/1000 [00:35<04:03,  3.80it/s, entropy=2.273, loss=0.8326, reward=0.375]
+
+Training (sg_same):   8%|▊         | 77/1000 [00:35<04:03,  3.80it/s, entropy=2.270, loss=0.9160, reward=0.422]
+
+Training (sg_same):   8%|▊         | 77/1000 [00:36<04:03,  3.80it/s, entropy=2.269, loss=1.0794, reward=0.484]
+
+Training (sg_same):   8%|▊         | 77/1000 [00:36<04:03,  3.80it/s, entropy=2.268, loss=1.1433, reward=0.500]
+
+Training (sg_same):   8%|▊         | 81/1000 [00:36<04:00,  3.82it/s, entropy=2.268, loss=1.1433, reward=0.500]
+
+Training (sg_same):   8%|▊         | 81/1000 [00:36<04:00,  3.82it/s, entropy=2.270, loss=0.8002, reward=0.359]
+
+Training (sg_same):   8%|▊         | 81/1000 [00:36<04:00,  3.82it/s, entropy=2.271, loss=0.9543, reward=0.422]
+
+Training (sg_same):   8%|▊         | 81/1000 [00:37<04:00,  3.82it/s, entropy=2.271, loss=0.8784, reward=0.406]
+
+Training (sg_same):   8%|▊         | 81/1000 [00:37<04:00,  3.82it/s, entropy=2.271, loss=0.9191, reward=0.422]
+
+Training (sg_same):   8%|▊         | 85/1000 [00:37<04:01,  3.79it/s, entropy=2.271, loss=0.9191, reward=0.422]
+
+Training (sg_same):   8%|▊         | 85/1000 [00:37<04:01,  3.79it/s, entropy=2.271, loss=1.1062, reward=0.500]
+
+Training (sg_same):   8%|▊         | 85/1000 [00:37<04:01,  3.79it/s, entropy=2.269, loss=0.7494, reward=0.344]
+
+Training (sg_same):   8%|▊         | 85/1000 [00:38<04:01,  3.79it/s, entropy=2.268, loss=0.7325, reward=0.328]
+
+Training (sg_same):   8%|▊         | 85/1000 [00:38<04:01,  3.79it/s, entropy=2.269, loss=0.9150, reward=0.422]
+
+Training (sg_same):   8%|▊         | 85/1000 [00:38<04:01,  3.79it/s, entropy=2.267, loss=0.6073, reward=0.281]
+
+Training (sg_same):   9%|▉         | 90/1000 [00:38<03:53,  3.90it/s, entropy=2.267, loss=0.6073, reward=0.281]
+
+Training (sg_same):   9%|▉         | 90/1000 [00:38<03:53,  3.90it/s, entropy=2.269, loss=0.8825, reward=0.406]
+
+Training (sg_same):   9%|▉         | 90/1000 [00:39<03:53,  3.90it/s, entropy=2.268, loss=1.0656, reward=0.484]
+
+Training (sg_same):   9%|▉         | 90/1000 [00:39<03:53,  3.90it/s, entropy=2.266, loss=0.7668, reward=0.359]
+
+Training (sg_same):   9%|▉         | 90/1000 [00:39<03:53,  3.90it/s, entropy=2.264, loss=0.8448, reward=0.391]
+
+Training (sg_same):   9%|▉         | 94/1000 [00:39<03:52,  3.90it/s, entropy=2.264, loss=0.8448, reward=0.391]
+
+Training (sg_same):   9%|▉         | 94/1000 [00:39<03:52,  3.90it/s, entropy=2.264, loss=1.0926, reward=0.484]
+
+Training (sg_same):   9%|▉         | 94/1000 [00:40<03:52,  3.90it/s, entropy=2.264, loss=1.0610, reward=0.469]
+
+Training (sg_same):   9%|▉         | 94/1000 [00:40<03:52,  3.90it/s, entropy=2.262, loss=0.8405, reward=0.391]
+
+Training (sg_same):   9%|▉         | 94/1000 [00:40<03:52,  3.90it/s, entropy=2.266, loss=1.1564, reward=0.531]
+
+Training (sg_same):  10%|▉         | 98/1000 [00:40<03:51,  3.90it/s, entropy=2.266, loss=1.1564, reward=0.531]
+
+Training (sg_same):  10%|▉         | 98/1000 [00:40<03:51,  3.90it/s, entropy=2.264, loss=0.9589, reward=0.422]
+
+Training (sg_same):  10%|▉         | 98/1000 [00:41<03:51,  3.90it/s, entropy=2.263, loss=0.8498, reward=0.406]
+
+Training (sg_same):  10%|▉         | 98/1000 [00:41<03:51,  3.90it/s, entropy=2.267, loss=1.0598, reward=0.484]
+
+Training (sg_same):  10%|▉         | 98/1000 [00:41<03:51,  3.90it/s, entropy=2.265, loss=1.0474, reward=0.469]
+
+   (repeated 119 times)
+Gradient evaluation:   0%|          | 0/256 [00:00<?, ?it/s]
+
+Gradient evaluation:   8%|▊         | 20/256 [00:01<00:11, 19.77it/s]
+
+   (repeated 12 times)
+                                                                      
+
+   (repeated 246 times)
+Gradient evaluation:   0%|          | 0/256 [00:00<?, ?it/s]
+
+Gradient evaluation:   8%|▊         | 20/256 [00:01<00:12, 19.12it/s]
+
+   (repeated 11 times)
+                                                                      
+
+   (repeated 250 times)
+Gradient evaluation:   0%|          | 0/256 [00:00<?, ?it/s]
+
+Gradient evaluation:   6%|▋         | 16/256 [00:01<00:15, 15.56it/s]
+
+   (repeated 10 times)
+                                                                      
+
+   (repeated 243 times)
+Gradient evaluation:   0%|          | 0/256 [00:00<?, ?it/s]
+
+Gradient evaluation:   9%|▉         | 24/256 [00:01<00:09, 23.93it/s]
+
+   (repeated 9 times)
+                                                                      
+
+   (repeated 248 times)
+Gradient evaluation:   0%|          | 0/256 [00:00<?, ?it/s]
+
+Gradient evaluation:   9%|▉         | 24/256 [00:01<00:09, 23.83it/s]
+
+   (repeated 9 times)
+                                                                      
+
+   (repeated 1 times)
+saved results to /results/sg_same_lr1e-4/seed_0

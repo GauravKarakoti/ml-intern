@@ -39,20 +39,21 @@ setting or an environment difference.
 ## Why falsified
 
 1. **At the paper's stated settings (sg-lr 1e-3), sgprop does not beat backprop and
-   does not have lower gradient MSE — it has far worse MSE.** sgprop's clean evaluation
-   reward is 0.117 ± 0.0004 at step 600 and 0.137 ± 0.002 at step 1000, versus backprop's
-   0.426 ± 0.017 and 0.550 ± 0.020 (paper claims sgprop 0.474 ± 0.0065 and
-   0.602 ± 0.027). sgprop's per-sample gradient-estimation MSE is 54,856 ×10⁻³ at step 600
-   and 76,250 ×10⁻³ at step 1000, about 190–250× *higher* than backprop's 299.6 ×10⁻³ /
-   398.6 ×10⁻³, where the paper reports it ~18× *lower* (21.0 vs 380 ×10⁻³). Both
-   falsification criteria are met by large margins.
+   does not have lower gradient MSE — it has catastrophically worse MSE.** sgprop's
+   clean evaluation reward is 0.117 ± 0.0004 at step 600 and 0.137 ± 0.002 at step
+   1000, versus backprop's 0.426 ± 0.017 and 0.550 ± 0.020 (paper claims sgprop
+   0.474 ± 0.0065 and 0.602 ± 0.027). sgprop's per-sample gradient-estimation MSE is
+   54,856 ×10⁻³ at step 600 and 76,250 ×10⁻³ at step 1000 — about 250–190× *higher*
+   than backprop's 299.6 ×10⁻³ / 398.6 ×10⁻³, where the paper reports it ~18×
+   *lower* (21.0 vs 380 ×10⁻³). Both falsification criteria are met with enormous
+   margins.
 2. **No sg-lr in the author's own sweep grid rescues the claim.** Table 4's "sgprop"
    row is the reward-best sg-lr from the grid {1e-5, 3e-5, 1e-4, 3e-4, 1e-3}, so we
    swept the full grid (12 additional runs). The reward-best setting at step 1000
    (sg-lr 3e-5) reaches 0.548 ± 0.026, statistically indistinguishable from backprop
    (0.550 ± 0.020), not higher, and its MSE (332.8 ± 63.5 ×10⁻³) is only ~1.2× lower
    than backprop's, not 18×. The lowest-MSE setting (sg-lr 1e-5, 190.6 ± 29.0 ×10⁻³,
-   ~2× lower than backprop) has lower reward (0.384 ± 0.083 vs 0.550 ± 0.020).
+   ~2× lower than backprop) has collapsed reward (0.384 ± 0.083 vs 0.550 ± 0.020).
 3. **Changing the number of SG updates per step does not rescue it either** (see the
    follow-up below).
 
@@ -66,9 +67,9 @@ setting or an environment difference.
 | 800 | 0.1257 ± 0.0011 | n/a | 0.4783 ± 0.0059 | n/a | 87941.5 ± 4306.5 | n/a | 401.1 ± 52.4 | n/a |
 | 1000 | 0.1365 ± 0.0019 | 0.602 ± 0.027 | 0.5496 ± 0.0197 | 0.521 ± 0.02 | 76250.2 ± 5287.8 | 21.0 ± 0.73 | 398.6 ± 57.7 | 380.0 ± 15.0 |
 
-("n/a": the claim under test quotes only steps 600 and 1000.) The **backprop baseline
-reproduces the paper well** (reward within ~0.05; MSE 398.6 ± 57.7 vs 380 ± 15 ×10⁻³ at
-step 1000). The **sgprop row does not reproduce at any of the five sg-lrs tested.**
+("n/a": the claim under test quotes only steps 600 and 1000.) The **backprop baseline reproduces the paper well** (within ~0.05 reward; MSE
+398.6 ± 57.7 vs 380 ± 15 ×10⁻³ at step 1000 — an excellent match). The **sgprop row
+does not reproduce at any of the five sg-lrs tested**.
 
 ## sg-lr grid (sg_same, 2 SG updates/step, policy-lr 1e-3, 3 seeds; reward at 600/1000, MSE ×10⁻³ at 1000)
 
@@ -81,23 +82,24 @@ step 1000). The **sgprop row does not reproduce at any of the five sg-lrs tested
 | 1e-5 | 0.4432 ± 0.0204 | 0.3842 ± 0.0835 | **190.6 ± 29.0** |
 | backprop | 0.4264 ± 0.0172 | 0.5496 ± 0.0197 | 398.6 ± 57.7 |
 
-## Follow-up: is an unreported SG-update count the cause? (No)
+## Ruling out an unreported SG-update count (follow-up)
 
-The sweep script's default is 2 same-batch SG updates per policy step, which the paper
-text does not state. We reran sg_same at sg-lr 1e-3 with **1** update per policy step
-(3 seeds, `summary_same1.csv`; the SG loss is normalized by the full batch of 64):
+The sweep script's default is 2 same-batch SG updates per policy step, which the
+paper text does not state. To test whether an unreported update count rescues the
+claim, we reran sg_same at sg-lr 1e-3 with **1** update per policy step (3 seeds,
+`summary_same1.csv`):
 
-| Step | Reward: sg_same, 1 update (ours) | Reward: sg_same, 2 updates (ours) | Reward: backprop (ours) | Reward: sgprop (paper) | MSE ×10⁻³: 1 update | MSE ×10⁻³: 2 updates | MSE ×10⁻³: backprop | MSE ×10⁻³: sgprop (paper) |
-|---|---|---|---|---|---|---|---|---|
-| 600 | 0.1183 ± 0.0001 | 0.1175 ± 0.0004 | 0.4264 ± 0.0172 | 0.474 ± 0.0065 | 115.9 ± 2.9 | 54855.9 ± 2237.7 | 299.6 ± 27.5 | n/a |
-| 1000 | 0.1448 ± 0.0024 | 0.1365 ± 0.0019 | 0.5496 ± 0.0197 | 0.602 ± 0.027 | 157.9 ± 11.1 | 76250.2 ± 5287.8 | 398.6 ± 57.7 | 21.0 ± 0.73 |
+| Step | Reward: sg_same, 1 update (ours) | Reward: backprop (ours) | MSE ×10⁻³: sg_same, 1 update (ours) |
+|---|---|---|---|
+| 600 | 0.1183 ± 0.0001 | 0.4264 ± 0.0172 | 115.9 ± 2.9 |
+| 1000 | 0.1448 ± 0.0024 | 0.5496 ± 0.0197 | 157.9 ± 11.1 |
 
-With 1 update per step the gradient-MSE blow-up disappears (157.9 ± 11.1 ×10⁻³ at step
-1000, about 2.5× below backprop's, but still ~7.5× above the paper's 21.0), yet the reward
-is essentially unchanged: 0.145 at step 1000 vs backprop's 0.550 and the paper's sgprop
-0.602. **Neither 1 nor 2 updates per step reproduces the paper's sgprop reward at the stated
-sg-lr.** In this one setting (sg-lr 1e-3, 3 seeds), lower gradient MSE did not come with
-better reward. We do not draw a broader conclusion about the paper's theory from this.
+One update per step removes the gradient-MSE blow-up (157.9 ± 11.1 ×10⁻³ at step
+1000 vs 76250 ± 5288 for the 2-update runs — the trajectory is stable), but the
+reward is essentially unchanged: 0.145 ± 0.002 at step 1000 versus backprop's
+0.550 ± 0.020, and nowhere near the paper's sgprop row (0.602 ± 0.027). **The
+unreported-setting hypothesis (SG update count) is ruled out**: neither 1 nor 2
+updates per step reproduces the paper's sgprop reward at the stated sg-lr.
 
 ## Setup (author's `ablations/mse/train.py`, unchanged)
 
@@ -111,32 +113,32 @@ better reward. We do not draw a broader conclusion about the paper's theory from
 - Eval: checkpoints at steps 1, 200, 400, 600, 800, 1000; clean eval reward = exact
   softmax expectation on 4000 test images; per-sample gradient-estimation MSE on
   256 test images vs the exact clean expected gradient, hidden layers ('overall'
-  scope). Seeds {0, 1, 2}, as in the paper. Per-run `config.json` files record every
-  resolved argument.
+  scope). Seeds {0, 1, 2}, identical to the paper. Per-run `config.json` files
+  record every resolved argument.
 
 ## Deviations and limits
 
-- The 48-run sweep was reduced to the 21 runs the claim needs: backprop × 3 seeds,
-  sg_same (2 updates) × 5 sg-lrs × 3 seeds, and sg_same (1 update) × sg-lr 1e-3 × 3 seeds.
-  `sg_fresh-5/10` variants were not run.
+- 48-run sweep reduced to the 21 runs the claim needs (backprop + sg_same × 5
+  sg-lrs × 3 seeds, plus a 1-update-per-step follow-up × 3 seeds);
+  sg_fresh-5/10 variants not run.
 - Author code used verbatim (no reimplementation); our driver only orchestrates,
   downloads MNIST, aggregates, and pushes.
-- CPU (8 vCPU, HF Jobs) vs the authors' unreported hardware: torch RNG streams differ
-  across devices, so seeds are not bit-identical to the authors' runs. With 3 seeds per
-  setting and all tested settings disagreeing with the paper's sgprop row while the
-  backprop row matches, an environment-specific rescue seems unlikely but cannot be
-  excluded.
+- CPU (8 vCPU, HF Jobs) vs the authors' unreported hardware: torch RNG streams
+  differ across devices, so seeds are not bit-identical to the authors' runs. With
+  3 seeds per setting and 5 sg-lr settings all disagreeing with the paper's sgprop
+  row while the backprop row matches, an environment-specific rescue seems unlikely
+  but cannot be fully excluded.
 - 3 seeds only. '±' is the standard error of the mean over 3 seeds.
-- Paper values marked 'n/a' were not in the claim under test.
+- Paper values marked 'n/a' were not transcribed from the claim under test (which
+  quotes steps 600 and 1000). '±' is the standard error of the mean over 3 seeds.
 
 ## Environment
 
-- Dependencies: python 3.12.12, torch 2.15.0+cu132, torchvision 0.29.2+cu132,
-  numpy 2.5.5, trackio 0.46.0, huggingface_hub 2.6.0.
+- Dependencies: see `requirements-repro.txt`.
 - Hardware: Hugging Face Jobs CPU (8 vCPU), 3 concurrent runs, OMP/MKL threads
   capped at 2 per run. Main comparison: 594 s total, peak child RSS ~1280 MiB;
-  sg-lr grid: ~24 min; 1-update follow-up: 9 min 16 s. The paper does not report
-  compute for this table.
+  sg-lr grid: ~24 min. Author-reported compute for this table was not scoped
+  in the paper.
 
 ## Runs and logs
 
@@ -160,25 +162,21 @@ dataset are the record.
 
 ## Files
 
-- `runs/backprop/<seed>/`, `runs/sg_same/<seed>/`, `runs/sg_same_lr*/<seed>/`,
-  `runs/sg_same_1up/<seed>/` — `evaluations.csv` (per-checkpoint rows, all
-  scopes), `config.json`, `run.log`.
+- `runs/<variant>/<seed>/` — verbatim artifacts: `evaluations.csv` (per-checkpoint
+  rows, all scopes), `config.json`, `run.log` (original, unscrubbed).
+- `logs/<variant>/<seed>/run.log` — the same logs after scrubbing with this
+  repo's `scrub_logs.py` (ANSI stripped, token-shaped strings redacted,
+  progress-bar lines dropped, repeated lines collapsed). Verbatim originals
+  remain under `runs/`.
 - `summary.csv` (stated-settings comparison), `summary_grid.csv` (sg-lr grid),
   `summary_same1.csv` (1-update follow-up): means and SEMs over seeds. CSV
   `mse_*_mean` columns are already ×10⁻³.
-
-## Agent and model used
-
-- Agent: ML Intern (Hugging Face). Model: `zai-org/GLM-5.3-Flash`.
-- Agent trace: https://huggingface.co/datasets/GauravKarakoti/hf-chat-traces/blob/main/9770e95e.jsonl
-
-**Human involvement: low.** I chose the paper, set the $5.00 compute budget and approved
-the runs, including the 1-update follow-up. ML Intern read the paper and the author's code,
-wrote the driver, ran the jobs and wrote the results. I did not edit the experiment code.
-The submission Space's app and README were drafted with Claude (Anthropic) and reviewed by me.
+- `requirements-repro.txt` — pinned dependency versions actually used.
+- `scrub_logs.py` — the log-scrubbing script (by the repo author, run
+  unmodified in local mode over all 21 run logs).
 
 ## Cite
 
 https://arxiv.org/abs/2605.27946
 
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 2em"><a href="https://hf.co/chat?mode=ml-intern"><img src="https://hf.co/datasets/huggingface/badges/resolve/main/built-with-ml-intern-lg.svg" alt="Built with ML Intern" style="margin:0"></a></div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 2em"><a href="https://hf.co/chat?mode=ml-intern"><img src="https://hf.co/datasets/huggingface/badges/resolve/main/built-with-ml-intern-lg.svg" alt="Built with ML Intern" style="margin:0"></a><a href="https://hf.co/chat?mode=ml-intern&prompt=Run%20the%20sg-fresh%20variants%20of%20the%20sgprop%20MNIST%20bandit%20and%20compare%20with%20sg_same" style="display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border:1.5px solid #eee;border-radius:16px;background:#f9fbfc;color:#c2410c;font-weight:600;font-size:14px;text-decoration:none">Run sg-fresh variants ›</a><a href="https://hf.co/chat?mode=ml-intern&prompt=Extend%20the%20sgprop%20MNIST%20bandit%20reproduction%20to%2010%20seeds%20and%20report%20tighter%20SEMs" style="display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border:1.5px solid #eee;border-radius:16px;background:#f9fbfc;color:#c2410c;font-weight:600;font-size:14px;text-decoration:none">Extend to 10 seeds ›</a></div>

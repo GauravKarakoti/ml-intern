@@ -1,0 +1,14 @@
+# Pinned dependencies for the sgprop MNIST-bandit Table-4 reproduction
+# (arXiv 2605.27946v2, Table 4). Versions resolved by uv in the jobs that
+# produced the runs in runs/ (python 3.12.12); recorded 2026-12-06.
+# The author's exp-mnist-bandit/requirements.txt is unpinned; this file
+# records what we actually ran with.
+# Author code: https://github.com/jackyzyb/sgprop @ fb5c6e6dd6909bb61529f6e5f830e03a9f16f91c
+
+torch==2.15.0          # installed as 2.15.0+cu132 (PyPI default CUDA build)
+torchvision==0.29.2    # installed as 0.29.2+cu132
+numpy==2.5.5
+tqdm==4.70.1
+trackio==0.46.0
+huggingface_hub==2.6.0
+certifi==2026.11.20    # incidental: SSL cert path for MNIST download

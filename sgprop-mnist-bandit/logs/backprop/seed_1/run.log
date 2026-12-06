@@ -1,0 +1,265 @@
+device=cpu variant=backprop seed=1 policy_lr=0.001 sg_lr=0.005
+
+   (repeated 1 times)
+Training (backprop):   0%|          | 0/1000 [00:00<?, ?it/s]
+
+Gradient evaluation:   0%|          | 0/256 [00:00<?, ?it/s]
+
+   (repeated 7 times)
+                                                                      
+
+Training (backprop):   0%|          | 0/1000 [00:09<?, ?it/s, entropy=2.301, loss=1.1304, reward=0.500]
+
+Training (backprop):   0%|          | 1/1000 [00:09<2:37:43,  9.47s/it, entropy=2.301, loss=1.1304, reward=0.500]
+
+Training (backprop):   0%|          | 1/1000 [00:09<2:37:43,  9.47s/it, entropy=2.299, loss=0.9365, reward=0.422]
+
+Training (backprop):   0%|          | 1/1000 [00:09<2:37:43,  9.47s/it, entropy=2.295, loss=1.0240, reward=0.453]
+
+Training (backprop):   0%|          | 1/1000 [00:09<2:37:43,  9.47s/it, entropy=2.290, loss=0.8169, reward=0.359]
+
+Training (backprop):   0%|          | 1/1000 [00:09<2:37:43,  9.47s/it, entropy=2.286, loss=0.9799, reward=0.438]
+
+Training (backprop):   0%|          | 1/1000 [00:09<2:37:43,  9.47s/it, entropy=2.283, loss=0.6466, reward=0.297]
+
+Training (backprop):   0%|          | 1/1000 [00:09<2:37:43,  9.47s/it, entropy=2.278, loss=1.1347, reward=0.500]
+
+Training (backprop):   0%|          | 1/1000 [00:09<2:37:43,  9.47s/it, entropy=2.276, loss=1.2768, reward=0.578]
+
+Training (backprop):   0%|          | 1/1000 [00:10<2:37:43,  9.47s/it, entropy=2.269, loss=0.9131, reward=0.406]
+
+Training (backprop):   0%|          | 1/1000 [00:10<2:37:43,  9.47s/it, entropy=2.265, loss=0.9272, reward=0.422]
+
+Training (backprop):   0%|          | 1/1000 [00:10<2:37:43,  9.47s/it, entropy=2.263, loss=0.6559, reward=0.312]
+
+Training (backprop):   0%|          | 1/1000 [00:10<2:37:43,  9.47s/it, entropy=2.253, loss=0.9539, reward=0.422]
+
+Training (backprop):   0%|          | 1/1000 [00:10<2:37:43,  9.47s/it, entropy=2.248, loss=0.9414, reward=0.422]
+
+Training (backprop):   0%|          | 1/1000 [00:10<2:37:43,  9.47s/it, entropy=2.248, loss=0.7880, reward=0.359]
+
+Training (backprop):   0%|          | 1/1000 [00:10<2:37:43,  9.47s/it, entropy=2.243, loss=0.9895, reward=0.453]
+
+Training (backprop):   0%|          | 1/1000 [00:10<2:37:43,  9.47s/it, entropy=2.241, loss=1.0154, reward=0.484]
+
+Training (backprop):   2%|▏         | 16/1000 [00:10<08:01,  2.04it/s, entropy=2.241, loss=1.0154, reward=0.484] 
+
+Training (backprop):   2%|▏         | 16/1000 [00:10<08:01,  2.04it/s, entropy=2.234, loss=0.7301, reward=0.344]
+
+Training (backprop):   2%|▏         | 16/1000 [00:10<08:01,  2.04it/s, entropy=2.227, loss=0.9224, reward=0.438]
+
+Training (backprop):   2%|▏         | 16/1000 [00:10<08:01,  2.04it/s, entropy=2.214, loss=0.8989, reward=0.438]
+
+Training (backprop):   2%|▏         | 16/1000 [00:10<08:01,  2.04it/s, entropy=2.199, loss=1.0021, reward=0.469]
+
+Training (backprop):   2%|▏         | 16/1000 [00:10<08:01,  2.04it/s, entropy=2.183, loss=1.0406, reward=0.500]
+
+Training (backprop):   2%|▏         | 16/1000 [00:10<08:01,  2.04it/s, entropy=2.176, loss=0.8259, reward=0.359]
+
+Training (backprop):   2%|▏         | 16/1000 [00:11<08:01,  2.04it/s, entropy=2.171, loss=0.7976, reward=0.375]
+
+Training (backprop):   2%|▏         | 16/1000 [00:11<08:01,  2.04it/s, entropy=2.149, loss=1.0140, reward=0.453]
+
+Training (backprop):   2%|▏         | 16/1000 [00:11<08:01,  2.04it/s, entropy=2.132, loss=0.5886, reward=0.312]
+
+Training (backprop):   2%|▏         | 16/1000 [00:11<08:01,  2.04it/s, entropy=2.129, loss=0.9568, reward=0.469]
+
+Training (backprop):   2%|▏         | 16/1000 [00:11<08:01,  2.04it/s, entropy=2.120, loss=1.0499, reward=0.469]
+
+Training (backprop):   2%|▏         | 16/1000 [00:11<08:01,  2.04it/s, entropy=2.118, loss=0.7689, reward=0.375]
+
+Training (backprop):   2%|▏         | 16/1000 [00:11<08:01,  2.04it/s, entropy=2.118, loss=0.6303, reward=0.328]
+
+Training (backprop):   2%|▏         | 16/1000 [00:11<08:01,  2.04it/s, entropy=2.121, loss=1.0054, reward=0.484]
+
+Training (backprop):   2%|▏         | 16/1000 [00:11<08:01,  2.04it/s, entropy=2.090, loss=0.7365, reward=0.359]
+
+Training (backprop):   3%|▎         | 31/1000 [00:11<03:59,  4.04it/s, entropy=2.090, loss=0.7365, reward=0.359]
+
+Training (backprop):   3%|▎         | 31/1000 [00:11<03:59,  4.04it/s, entropy=2.092, loss=0.7037, reward=0.359]
+
+Training (backprop):   3%|▎         | 31/1000 [00:11<03:59,  4.04it/s, entropy=2.091, loss=0.8260, reward=0.391]
+
+Training (backprop):   3%|▎         | 31/1000 [00:11<03:59,  4.04it/s, entropy=2.091, loss=0.7358, reward=0.344]
+
+Training (backprop):   3%|▎         | 31/1000 [00:11<03:59,  4.04it/s, entropy=2.091, loss=1.1351, reward=0.469]
+
+Training (backprop):   3%|▎         | 31/1000 [00:11<03:59,  4.04it/s, entropy=2.080, loss=0.7244, reward=0.375]
+
+Training (backprop):   3%|▎         | 31/1000 [00:11<03:59,  4.04it/s, entropy=2.088, loss=0.6846, reward=0.375]
+
+Training (backprop):   3%|▎         | 31/1000 [00:12<03:59,  4.04it/s, entropy=2.083, loss=0.9271, reward=0.453]
+
+Training (backprop):   3%|▎         | 31/1000 [00:12<03:59,  4.04it/s, entropy=2.077, loss=0.7699, reward=0.359]
+
+Training (backprop):   3%|▎         | 31/1000 [00:12<03:59,  4.04it/s, entropy=2.085, loss=0.7756, reward=0.422]
+
+Training (backprop):   3%|▎         | 31/1000 [00:12<03:59,  4.04it/s, entropy=2.079, loss=1.0248, reward=0.516]
+
+Training (backprop):   3%|▎         | 31/1000 [00:12<03:59,  4.04it/s, entropy=2.080, loss=0.9722, reward=0.469]
+
+Training (backprop):   3%|▎         | 31/1000 [00:12<03:59,  4.04it/s, entropy=2.062, loss=0.9085, reward=0.469]
+
+Training (backprop):   3%|▎         | 31/1000 [00:12<03:59,  4.04it/s, entropy=2.069, loss=0.6937, reward=0.391]
+
+Training (backprop):   3%|▎         | 31/1000 [00:12<03:59,  4.04it/s, entropy=2.032, loss=1.1099, reward=0.547]
+
+Training (backprop):   3%|▎         | 31/1000 [00:12<03:59,  4.04it/s, entropy=2.006, loss=0.9033, reward=0.453]
+
+Training (backprop):   5%|▍         | 46/1000 [00:12<02:39,  6.00it/s, entropy=2.006, loss=0.9033, reward=0.453]
+
+Training (backprop):   5%|▍         | 46/1000 [00:12<02:39,  6.00it/s, entropy=1.992, loss=0.7892, reward=0.484]
+
+Training (backprop):   5%|▍         | 46/1000 [00:12<02:39,  6.00it/s, entropy=1.970, loss=1.0415, reward=0.500]
+
+Training (backprop):   5%|▍         | 46/1000 [00:12<02:39,  6.00it/s, entropy=1.983, loss=1.0579, reward=0.531]
+
+Training (backprop):   5%|▍         | 46/1000 [00:12<02:39,  6.00it/s, entropy=1.927, loss=0.6518, reward=0.328]
+
+Training (backprop):   5%|▍         | 46/1000 [00:12<02:39,  6.00it/s, entropy=1.906, loss=0.6555, reward=0.391]
+
+Training (backprop):   5%|▍         | 46/1000 [00:13<02:39,  6.00it/s, entropy=1.885, loss=0.7978, reward=0.453]
+
+Training (backprop):   5%|▍         | 46/1000 [00:13<02:39,  6.00it/s, entropy=1.883, loss=1.0379, reward=0.500]
+
+Training (backprop):   5%|▍         | 46/1000 [00:13<02:39,  6.00it/s, entropy=1.842, loss=0.7867, reward=0.438]
+
+Training (backprop):   5%|▍         | 46/1000 [00:13<02:39,  6.00it/s, entropy=1.815, loss=0.6823, reward=0.406]
+
+Training (backprop):   5%|▍         | 46/1000 [00:13<02:39,  6.00it/s, entropy=1.822, loss=0.5120, reward=0.266]
+
+Training (backprop):   5%|▍         | 46/1000 [00:13<02:39,  6.00it/s, entropy=1.842, loss=0.8137, reward=0.438]
+
+Training (backprop):   5%|▍         | 46/1000 [00:13<02:39,  6.00it/s, entropy=1.802, loss=0.5421, reward=0.344]
+
+Training (backprop):   5%|▍         | 46/1000 [00:13<02:39,  6.00it/s, entropy=1.840, loss=0.8319, reward=0.453]
+
+Training (backprop):   5%|▍         | 46/1000 [00:13<02:39,  6.00it/s, entropy=1.844, loss=0.9323, reward=0.469]
+
+Training (backprop):   5%|▍         | 46/1000 [00:13<02:39,  6.00it/s, entropy=1.837, loss=0.7821, reward=0.422]
+
+Training (backprop):   6%|▌         | 61/1000 [00:13<02:01,  7.76it/s, entropy=1.837, loss=0.7821, reward=0.422]
+
+Training (backprop):   6%|▌         | 61/1000 [00:13<02:01,  7.76it/s, entropy=1.849, loss=0.8352, reward=0.422]
+
+Training (backprop):   6%|▌         | 61/1000 [00:13<02:01,  7.76it/s, entropy=1.897, loss=0.8581, reward=0.500]
+
+Training (backprop):   6%|▌         | 61/1000 [00:13<02:01,  7.76it/s, entropy=1.924, loss=0.8651, reward=0.453]
+
+Training (backprop):   6%|▌         | 61/1000 [00:13<02:01,  7.76it/s, entropy=1.892, loss=0.8625, reward=0.422]
+
+Training (backprop):   6%|▌         | 61/1000 [00:14<02:01,  7.76it/s, entropy=1.931, loss=0.6392, reward=0.391]
+
+Training (backprop):   6%|▌         | 61/1000 [00:14<02:01,  7.76it/s, entropy=1.938, loss=0.8908, reward=0.422]
+
+Training (backprop):   6%|▌         | 61/1000 [00:14<02:01,  7.76it/s, entropy=1.957, loss=0.8390, reward=0.391]
+
+Training (backprop):   6%|▌         | 61/1000 [00:14<02:01,  7.76it/s, entropy=1.970, loss=0.8210, reward=0.500]
+
+Training (backprop):   6%|▌         | 61/1000 [00:14<02:01,  7.76it/s, entropy=2.021, loss=0.8404, reward=0.453]
+
+Training (backprop):   6%|▌         | 61/1000 [00:14<02:01,  7.76it/s, entropy=1.971, loss=0.8062, reward=0.391]
+
+Training (backprop):   6%|▌         | 61/1000 [00:14<02:01,  7.76it/s, entropy=1.992, loss=0.9899, reward=0.547]
+
+Training (backprop):   6%|▌         | 61/1000 [00:14<02:01,  7.76it/s, entropy=1.983, loss=1.0936, reward=0.484]
+
+Training (backprop):   6%|▌         | 61/1000 [00:14<02:01,  7.76it/s, entropy=1.988, loss=0.7607, reward=0.359]
+
+Training (backprop):   6%|▌         | 61/1000 [00:14<02:01,  7.76it/s, entropy=2.023, loss=0.9782, reward=0.531]
+
+Training (backprop):   8%|▊         | 75/1000 [00:14<01:41,  9.16it/s, entropy=2.023, loss=0.9782, reward=0.531]
+
+Training (backprop):   8%|▊         | 75/1000 [00:14<01:41,  9.16it/s, entropy=2.041, loss=0.7265, reward=0.375]
+
+Training (backprop):   8%|▊         | 75/1000 [00:14<01:41,  9.16it/s, entropy=2.051, loss=1.0709, reward=0.516]
+
+Training (backprop):   8%|▊         | 75/1000 [00:14<01:41,  9.16it/s, entropy=2.071, loss=0.8703, reward=0.453]
+
+Training (backprop):   8%|▊         | 75/1000 [00:14<01:41,  9.16it/s, entropy=2.084, loss=0.8650, reward=0.469]
+
+Training (backprop):   8%|▊         | 75/1000 [00:15<01:41,  9.16it/s, entropy=2.057, loss=0.7648, reward=0.391]
+
+Training (backprop):   8%|▊         | 75/1000 [00:15<01:41,  9.16it/s, entropy=2.072, loss=0.7366, reward=0.391]
+
+Training (backprop):   8%|▊         | 75/1000 [00:15<01:41,  9.16it/s, entropy=2.060, loss=0.8176, reward=0.422]
+
+Training (backprop):   8%|▊         | 75/1000 [00:15<01:41,  9.16it/s, entropy=2.074, loss=0.9123, reward=0.406]
+
+Training (backprop):   8%|▊         | 75/1000 [00:15<01:41,  9.16it/s, entropy=2.068, loss=0.8278, reward=0.438]
+
+Training (backprop):   8%|▊         | 75/1000 [00:15<01:41,  9.16it/s, entropy=2.060, loss=0.9663, reward=0.500]
+
+Training (backprop):   8%|▊         | 75/1000 [00:15<01:41,  9.16it/s, entropy=2.056, loss=0.9400, reward=0.469]
+
+Training (backprop):   8%|▊         | 75/1000 [00:15<01:41,  9.16it/s, entropy=2.053, loss=0.6179, reward=0.328]
+
+Training (backprop):   8%|▊         | 75/1000 [00:15<01:41,  9.16it/s, entropy=2.043, loss=0.8264, reward=0.422]
+
+Training (backprop):   8%|▊         | 75/1000 [00:15<01:41,  9.16it/s, entropy=2.039, loss=0.9686, reward=0.484]
+
+Training (backprop):   8%|▊         | 75/1000 [00:15<01:41,  9.16it/s, entropy=2.036, loss=0.9997, reward=0.516]
+
+Training (backprop):   9%|▉         | 90/1000 [00:15<01:26, 10.50it/s, entropy=2.036, loss=0.9997, reward=0.516]
+
+Training (backprop):   9%|▉         | 90/1000 [00:15<01:26, 10.50it/s, entropy=2.007, loss=0.9708, reward=0.484]
+
+Training (backprop):   9%|▉         | 90/1000 [00:15<01:26, 10.50it/s, entropy=2.033, loss=1.0390, reward=0.547]
+
+Training (backprop):   9%|▉         | 90/1000 [00:15<01:26, 10.50it/s, entropy=2.025, loss=0.7347, reward=0.422]
+
+Training (backprop):   9%|▉         | 90/1000 [00:15<01:26, 10.50it/s, entropy=2.002, loss=0.7830, reward=0.406]
+
+Training (backprop):   9%|▉         | 90/1000 [00:16<01:26, 10.50it/s, entropy=2.003, loss=0.8527, reward=0.469]
+
+Training (backprop):   9%|▉         | 90/1000 [00:16<01:26, 10.50it/s, entropy=1.988, loss=0.6920, reward=0.359]
+
+Training (backprop):   9%|▉         | 90/1000 [00:16<01:26, 10.50it/s, entropy=1.950, loss=0.9028, reward=0.500]
+
+Training (backprop):   9%|▉         | 90/1000 [00:16<01:26, 10.50it/s, entropy=1.922, loss=0.6677, reward=0.297]
+
+Training (backprop):   9%|▉         | 90/1000 [00:16<01:26, 10.50it/s, entropy=1.891, loss=0.7412, reward=0.438]
+
+Training (backprop):   9%|▉         | 90/1000 [00:16<01:26, 10.50it/s, entropy=1.885, loss=0.7975, reward=0.406]
+
+Training (backprop):   9%|▉         | 90/1000 [00:16<01:26, 10.50it/s, entropy=1.922, loss=0.7351, reward=0.422]
+
+Training (backprop):   9%|▉         | 90/1000 [00:16<01:26, 10.50it/s, entropy=1.833, loss=0.6665, reward=0.453]
+
+Training (backprop):   9%|▉         | 90/1000 [00:16<01:26, 10.50it/s, entropy=1.806, loss=0.8661, reward=0.516]
+
+Training (backprop):   9%|▉         | 90/1000 [00:16<01:26, 10.50it/s, entropy=1.780, loss=0.5321, reward=0.391]
+
+Training (backprop):   9%|▉         | 90/1000 [00:16<01:26, 10.50it/s, entropy=1.681, loss=0.6712, reward=0.453]
+
+   (repeated 101 times)
+Gradient evaluation:   0%|          | 0/256 [00:00<?, ?it/s]
+
+   (repeated 6 times)
+                                                                      
+
+   (repeated 213 times)
+Gradient evaluation:   0%|          | 0/256 [00:00<?, ?it/s]
+
+   (repeated 6 times)
+                                                                      
+
+   (repeated 213 times)
+Gradient evaluation:   0%|          | 0/256 [00:00<?, ?it/s]
+
+   (repeated 5 times)
+                                                                      
+
+   (repeated 211 times)
+Gradient evaluation:   0%|          | 0/256 [00:00<?, ?it/s]
+
+   (repeated 5 times)
+                                                                      
+
+   (repeated 212 times)
+Gradient evaluation:   0%|          | 0/256 [00:00<?, ?it/s]
+
+   (repeated 5 times)
+                                                                      
+
+saved results to /results/backprop/seed_1
