@@ -52,6 +52,25 @@ does not reproduce at any of the five sg-lrs tested**.
 | 1e-5 | 0.4432 ± 0.0204 | 0.3842 ± 0.0835 | **190.6 ± 29.0** |
 | backprop | 0.4264 ± 0.0172 | 0.5496 ± 0.0197 | 398.6 ± 57.7 |
 
+## Ruling out an unreported SG-update count (follow-up)
+
+The sweep script's default is 2 same-batch SG updates per policy step, which the
+paper text does not state. To test whether an unreported update count rescues the
+claim, we reran sg_same at sg-lr 1e-3 with **1** update per policy step (3 seeds,
+`summary_same1.csv`):
+
+| Step | Reward: sg_same, 1 update (ours) | Reward: backprop (ours) | MSE ×10⁻³: sg_same, 1 update (ours) |
+|---|---|---|---|
+| 600 | 0.1183 ± 0.0001 | 0.4264 ± 0.0172 | 115.9 ± 2.9 |
+| 1000 | 0.1448 ± 0.0024 | 0.5496 ± 0.0197 | 157.9 ± 11.1 |
+
+One update per step removes the gradient-MSE blow-up (157.9 ± 11.1 ×10⁻³ at step
+1000 vs 76250 ± 5288 for the 2-update runs — the trajectory is stable), but the
+reward is essentially unchanged: 0.145 ± 0.002 at step 1000 versus backprop's
+0.550 ± 0.020, and nowhere near the paper's sgprop row (0.602 ± 0.027). **The
+unreported-setting hypothesis (SG update count) is ruled out**: neither 1 nor 2
+updates per step reproduces the paper's sgprop reward at the stated sg-lr.
+
 ## Setup (author's `ablations/mse/train.py`, unchanged)
 
 - SparseNet: 5 layers × width 200, n_dim 10, 5 slots, 5 parents, residual.
@@ -68,8 +87,9 @@ does not reproduce at any of the five sg-lrs tested**.
 
 ## Deviations and limits
 
-- 48-run sweep reduced to the 18 runs the claim needs (backprop + sg_same × 5
-  sg-lrs × 3 seeds); sg_fresh-5/10 variants not run.
+- 48-run sweep reduced to the 21 runs the claim needs (backprop + sg_same × 5
+  sg-lrs × 3 seeds, plus a 1-update-per-step follow-up × 3 seeds);
+  sg_fresh-5/10 variants not run.
 - Author code used verbatim (no reimplementation); our driver only orchestrates,
   downloads MNIST, aggregates, and pushes.
 - CPU (8 vCPU, HF Jobs) vs the authors' unreported hardware: torch RNG streams
@@ -91,10 +111,12 @@ does not reproduce at any of the five sg-lrs tested**.
 
 ## Files
 
-- `runs/backprop/<seed>/`, `runs/sg_same/<seed>/`, `runs/sg_same_lr*/<seed>/` —
-  `evaluations.csv` (per-checkpoint rows, all scopes), `config.json`, `run.log`.
-- `summary.csv` (stated-settings comparison), `summary_grid.csv` (sg-lr grid):
-  means and SEMs over seeds. CSV `mse_*_mean` columns are already ×10⁻³.
+- `runs/backprop/<seed>/`, `runs/sg_same/<seed>/`, `runs/sg_same_lr*/<seed>/`,
+  `runs/sg_same_1up/<seed>/` — `evaluations.csv` (per-checkpoint rows, all
+  scopes), `config.json`, `run.log`.
+- `summary.csv` (stated-settings comparison), `summary_grid.csv` (sg-lr grid),
+  `summary_same1.csv` (1-update follow-up): means and SEMs over seeds. CSV
+  `mse_*_mean` columns are already ×10⁻³.
 
 ## Cite
 
