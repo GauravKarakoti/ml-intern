@@ -1,0 +1,10 @@
+{
+  "claim_id": "2603.20526/figure-1",
+  "metric": "MNIST bandit train error (%) after 1M forward passes",
+  "results": [
+    {"method": "pg", "reported": 3.8, "measured": 3.47},
+    {"method": "dg_kondo_rho_0.03", "reported": 2.4, "measured": 2.49},
+    {"method": "dg", "reported": 1.8, "measured": 1.73}
+  ],
+  "verdict": "verified"
+}
