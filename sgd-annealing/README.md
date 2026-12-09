@@ -75,6 +75,8 @@ d = 25 follow-up. No dataset and no pretrained model are involved.
 
 ML Intern: zai-org/GLM-5.3-Flash model
 
+Agent Trace: https://huggingface.co/datasets/GauravKarakoti/hf-chat-traces/blob/main/c16dc06e.jsonl
+
 **Human involvement: low.** I chose the paper, set the $1.00 compute budget and approved the runs. After the first
 write-up, I asked for the follow-up that re-ran the double-well d = 25 block at the paper's own cap. ML Intern did the rest
 on its own: it read the paper, wrote and debugged the experiment scripts, ran the jobs and wrote the results. I did not
