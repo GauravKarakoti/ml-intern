@@ -175,6 +175,12 @@ dataset are the record.
 - `scrub_logs.py` — the log-scrubbing script (by the repo author, run
   unmodified in local mode over all 21 run logs).
 
+## Agent and model used
+
+ML Intern: zai-org/GLM-5.3-Flash model
+
+Agent Trace: https://huggingface.co/datasets/GauravKarakoti/hf-chat-traces/blob/main/9770e95e.jsonl
+
 ## Cite
 
 https://arxiv.org/abs/2605.27946

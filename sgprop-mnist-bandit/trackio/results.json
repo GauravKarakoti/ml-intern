@@ -1,0 +1,15 @@
+{
+  "claim_id": "2605.27946/table-4",
+  "metric": "MNIST bandit clean reward; gradient MSE x1e-3",
+  "results": [
+    {"quantity": "sgprop_reward_step600", "reported": 0.474, "measured": 0.1175},
+    {"quantity": "sgprop_reward_step1000", "reported": 0.602, "measured": 0.1365},
+    {"quantity": "backprop_reward_step1000", "reported": 0.521, "measured": 0.5496},
+    {"quantity": "sgprop_mse_step1000", "reported": 21.0, "measured": 76250.2},
+    {"quantity": "backprop_mse_step1000", "reported": 380.0, "measured": 398.6}
+  ],
+  "verdict": "falsified",
+  "problem_type": "result does not hold under the paper's own setup (cause undetermined)",
+  "entrypoint": "check_claim.py",
+  "hardware": "HF Jobs CPU, 8 vCPU"
+}
